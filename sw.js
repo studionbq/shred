@@ -1,6 +1,6 @@
 /* SHRED — offline worker.
    Bump VERSION whenever index.html changes so phones pick up the new build. */
-const VERSION = 'shred-v3';
+const VERSION = 'shred-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png'];
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 const FOLDERS = ["Incline_Dumbbell_Press", "Incline_Barbell_Press", "Dumbbell_Bench_Press", "Machine_Bench_Press", "Dumbbell_Incline_Row", "One-Arm_Dumbbell_Row", "Seated_Cable_Rows", "Inverted_Row", "Cable_Crossover", "Butterfly", "Incline_Dumbbell_Flyes", "Dumbbell_Flyes", "Face_Pull", "Reverse_Flyes", "Band_Pull_Apart", "External_Rotation_with_Cable", "Barbell_Hip_Thrust", "Barbell_Glute_Bridge", "Dumbbell_Step_Ups", "Single_Leg_Glute_Bridge", "Dead_Bug", "Hanging_Knee_Raise", "Ab_Roller", "Plank", "Barbell_Bench_Press_-_Medium_Grip", "Pushups", "Wide-Grip_Lat_Pulldown", "Pullups", "Close-Grip_Front_Lat_Pulldown", "Low_Cable_Crossover", "Reverse_Machine_Flyes", "Seated_Bent-Over_Rear_Delt_Raise", "Cable_Rope_Overhead_Triceps_Extension", "Triceps_Pushdown_-_Rope_Attachment", "Lying_Dumbbell_Tricep_Extension", "Dips_-_Triceps_Version", "Leverage_Incline_Chest_Press", "Smith_Machine_Incline_Bench_Press", "Dips_-_Chest_Version", "Decline_Dumbbell_Bench_Press", "Split_Squat_with_Dumbbells", "Dumbbell_Lunges", "Leg_Press", "Side_Bridge"];
