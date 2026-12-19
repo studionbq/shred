@@ -233,7 +233,8 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .ex.bar.grow::before{animation:barGrow .8s var(--out-l)}
 @keyframes barGrow{from{width:4px}to{width:7px}}
 .ex.active{background:var(--block-2)}
-.ex-head{width:100%;display:grid;grid-template-columns:1fr 44px;gap:16px;align-items:start;padding:13px 18px 18px 20px}
+.ex-head{width:100%;display:grid;grid-template-columns:1fr 40px;gap:16px;align-items:stretch;padding:0 0 0 20px}
+.ex-head > span:first-child{padding:13px 0 18px}
 .ex-code{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--text);letter-spacing:.02em;line-height:1}
 .ex-code em{font-style:normal;font-weight:500;color:var(--c)}
 .ex-prog{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:400}
@@ -241,13 +242,14 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .ex-name{display:block;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-top:6px}
 .ex-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.35}
 /* accordion toggle: + on a dark grey square, turns to − when open */
-.ex-tog{position:relative;width:44px;height:44px;background:var(--field);transition:background .4s var(--out)}
-.ex-tog::before,.ex-tog::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--text);transition:transform .6s var(--out-l)}
+.ex-tog{position:relative;width:40px;align-self:stretch;background:var(--field);transition:background .5s var(--out)}
+.ex-tog::before,.ex-tog::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--text);transition:transform .6s var(--out-l),background .5s var(--out)}
 .ex-tog::after{transform:rotate(90deg)}
-.ex.open .ex-tog{background:var(--grey)}
+.ex.open .ex-tog{background:var(--c)}
+.ex.open .ex-tog::before,.ex.open .ex-tog::after{background:var(--ink)}
 .ex.open .ex-tog::after{transform:rotate(180deg)}
 .ex.grow .ex-tog::after{animation:togOpen .7s var(--out-l)}
-.ex-head:active .ex-tog{transform:scale(.92)}
+.ex-head:active .ex-tog{filter:brightness(1.25)}
 @keyframes togOpen{from{transform:rotate(90deg)}to{transform:rotate(180deg)}}
 .ex.done .ex-name{color:var(--muted)}
 .ex-body{padding:0 18px 18px}
