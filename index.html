@@ -516,6 +516,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
    DATA
    ===================================================================== */
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+const APP_VERSION = 'v6';
 const STORE = 'huahin45_v4';
 // two exercises live under different folder names in the photo library
 const IMG_ALIAS = { Incline_Barbell_Press: 'Barbell_Incline_Bench_Press_-_Medium_Grip', Hanging_Knee_Raise: 'Knee_Hip_Raise_On_Parallel_Bars' };
@@ -1382,6 +1383,7 @@ function renderLog() {
     <div class="setline"><span class="lb">Superset rest</span>${seg2('rest-mode', ['set', 'round'], st.restMode, (v) => (v === 'set' ? 'Every set' : 'Each round'))}</div>
     <div class="setline"><span class="lb">Sound</span>${seg2('sound', ['on', 'off'], st.sound ? 'on' : 'off', (v) => (v === 'on' ? 'On' : 'Off'))}</div>
     <div class="setline"><span class="lb">Data</span><div class="seg2"><button data-act="export">Export</button><button data-act="import">Import</button><button data-act="reset">Reset</button></div></div>
+    <div class="setline"><span class="lb">Version</span><span class="lb">${APP_VERSION}</span></div>
     <div class="setline"><span class="lb">Backup</span><span class="lb" style="color:${backupDue() ? 'var(--accent)' : 'var(--muted)'}">${state.lastExport ? `Last export ${ago(state.lastExport)}` : 'Never exported'}${backupDue() ? '. Tap Export to save a copy to Files or iCloud.' : ''}</span></div>
   </div>`;
 }

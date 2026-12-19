@@ -1,6 +1,6 @@
 /* SHRED — offline worker.
    Bump VERSION whenever index.html changes so phones pick up the new build. */
-const VERSION = 'shred-v5';
+const VERSION = 'shred-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png'];
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 const FOLDERS = ["Incline_Dumbbell_Press", "Incline_Barbell_Press", "Dumbbell_Bench_Press", "Machine_Bench_Press", "Dumbbell_Incline_Row", "One-Arm_Dumbbell_Row", "Seated_Cable_Rows", "Inverted_Row", "Cable_Crossover", "Butterfly", "Incline_Dumbbell_Flyes", "Dumbbell_Flyes", "Face_Pull", "Reverse_Flyes", "Band_Pull_Apart", "External_Rotation_with_Cable", "Barbell_Hip_Thrust", "Barbell_Glute_Bridge", "Dumbbell_Step_Ups", "Single_Leg_Glute_Bridge", "Dead_Bug", "Hanging_Knee_Raise", "Ab_Roller", "Plank", "Barbell_Bench_Press_-_Medium_Grip", "Pushups", "Wide-Grip_Lat_Pulldown", "Pullups", "Close-Grip_Front_Lat_Pulldown", "Low_Cable_Crossover", "Reverse_Machine_Flyes", "Seated_Bent-Over_Rear_Delt_Raise", "Cable_Rope_Overhead_Triceps_Extension", "Triceps_Pushdown_-_Rope_Attachment", "Lying_Dumbbell_Tricep_Extension", "Dips_-_Triceps_Version", "Leverage_Incline_Chest_Press", "Smith_Machine_Incline_Bench_Press", "Dips_-_Chest_Version", "Decline_Dumbbell_Bench_Press", "Split_Squat_with_Dumbbells", "Dumbbell_Lunges", "Leg_Press", "Side_Bridge"];
@@ -8,7 +8,8 @@ const ALIAS = { Incline_Barbell_Press: 'Barbell_Incline_Bench_Press_-_Medium_Gri
 const RUNTIME = 'shred-runtime'; // fonts + photos, kept across versions
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache so a new version never stores an old copy
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -37,13 +38,15 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // App shell: answer from the phone instantly, refresh in the background
+  // App shell: fresh from the network when there's signal (3s limit), the phone's copy when there isn't
   if (url.origin === location.origin) {
     const key = req.mode === 'navigate' ? './index.html' : req;
     e.respondWith(caches.open(VERSION).then(async (c) => {
       const hit = await c.match(key, { ignoreSearch: true });
-      const net = fetch(req).then((res) => { if (res.ok) c.put(key, res.clone()); return res; }).catch(() => hit);
-      return hit || net;
+      const net = fetch(req, { cache: 'no-cache' }).then((res) => { if (res.ok) c.put(key, res.clone()); return res; });
+      if (!hit) return net;
+      const slow = new Promise((ok) => setTimeout(() => ok(hit), 3000));
+      return Promise.race([net.catch(() => hit), slow]);
     }));
     return;
   }
