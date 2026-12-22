@@ -149,8 +149,6 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .mark{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;letter-spacing:.06em}
 .mark .d{width:11px;height:11px}
 .hdr-r{display:flex;align-items:center;gap:12px}
-.hdr-reset{font-size:12px;font-weight:600;color:var(--muted);padding:6px 9px;box-shadow:inset 0 0 0 1px var(--line-2);transition:color .2s,box-shadow .2s}
-.hdr-reset:active{color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
 .mini{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .mini small{font-size:12.5px;color:var(--muted);font-weight:500}
 .mini.acc{color:var(--accent)}
@@ -178,7 +176,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .setdots .d{width:10px;height:10px}
 
 /* days */
-.days{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
 .day{transition:background .3s ease;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 0 11px}
 .day .k{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 .day .t{font-size:11px;color:var(--dim)}
@@ -186,6 +184,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .day.sel{background:var(--block)}
 .day.sel .k{color:var(--text)}
 .day.sel .t{color:var(--text-2)}
+.day .t.nx,.day.sel .t.nx{color:var(--accent)}
 
 /* sections */
 .sec{display:flex;align-items:baseline;gap:10px;margin:32px 0 12px}
@@ -318,6 +317,9 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .wk-d b{display:block;font-size:12px;font-weight:600;color:var(--muted)}
 .wk-d span{display:block;font-size:26px;font-weight:300;letter-spacing:-.05em;line-height:1;margin-top:3px;color:var(--muted)}
 .wk.today{background:var(--block-2)}
+.wk.none{padding-top:9px;padding-bottom:9px}
+.wk.none .wk-d b,.wk.none .wk-d span{color:var(--dim)}
+.wk .wk-s + .wk-t{margin-top:12px}
 .wk.today .wk-d span{color:var(--text)}
 .wk-t{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
 .wk-s{display:block;font-size:13px;color:var(--muted);margin-top:3px}
@@ -426,6 +428,9 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .pk-own{display:flex;gap:1px;background:var(--line);margin-top:6px}
 .pk-own .field{flex:1}
 .swap{width:100%;display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.swap-l{margin-top:14px}
+.swap-cat{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:22px 0 10px}
+#swap-more .swap,#swap-more .swap-cat{animation:rise 1s var(--out-l) backwards}
 .swap .im{width:72px;height:54px;overflow:hidden;background:#0B0B0A}
 .swap .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
 .swap .t{display:block;font-size:15px;font-weight:700;letter-spacing:-.015em}
@@ -516,7 +521,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
    DATA
    ===================================================================== */
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v8';
 const STORE = 'huahin45_v4';
 // two exercises live under different folder names in the photo library
 const IMG_ALIAS = { Incline_Barbell_Press: 'Barbell_Incline_Bench_Press_-_Medium_Grip', Hanging_Knee_Raise: 'Knee_Hip_Raise_On_Parallel_Bars' };
@@ -608,7 +613,6 @@ const PROGRAM = {
       { id: 'mon_c1', code: 'C1', folder: 'Barbell_Hip_Thrust', sets: 3, reps: '10–12', swaps: ['Barbell_Glute_Bridge', 'Dumbbell_Step_Ups', 'Single_Leg_Glute_Bridge'] },
       { id: 'mon_c2', code: 'C2', folder: 'Dead_Bug', sets: 3, reps: '10–12', swaps: ['Hanging_Knee_Raise', 'Ab_Roller', 'Plank'] } ] }
   ] },
-  TUE: { key: 'TUE', label: 'Recovery', short: 'Recov', focus: 'Optional class or swim', type: 'class', classes: ['bodycombat', 'muaythai', 'swim'] },
   WED: { key: 'WED', label: 'Lift B', short: 'Lift B', focus: 'Chest, posture, arms & core', type: 'lift', groups: [
     { label: 'Push / vertical pull', exercises: [
       { id: 'wed_a1', code: 'A1', folder: 'Dumbbell_Bench_Press', sets: 4, reps: '8–10', swaps: ['Barbell_Bench_Press_-_Medium_Grip', 'Pushups', 'Machine_Bench_Press'] },
@@ -620,7 +624,6 @@ const PROGRAM = {
       { id: 'wed_c1', code: 'C1', folder: 'Reverse_Machine_Flyes', sets: 3, reps: '12–15', swaps: ['Face_Pull', 'Seated_Bent-Over_Rear_Delt_Raise', 'Reverse_Flyes'] },
       { id: 'wed_c2', code: 'C2', folder: 'Cable_Rope_Overhead_Triceps_Extension', sets: 3, reps: '12–15', swaps: ['Triceps_Pushdown_-_Rope_Attachment', 'Lying_Dumbbell_Tricep_Extension', 'Dips_-_Triceps_Version'] } ] }
   ] },
-  THU: { key: 'THU', label: 'HIIT', short: 'HIIT', focus: 'Conditioning class', type: 'class', classes: ['bodycombat', 'hiit_strength', 'spinning', 'muaythai'] },
   FRI: { key: 'FRI', label: 'Lift C', short: 'Lift C', focus: 'Full body, chest finishers', type: 'lift', groups: [
     { label: 'Incline / single-arm row', exercises: [
       { id: 'fri_a1', code: 'A1', folder: 'Leverage_Incline_Chest_Press', sets: 4, reps: '8–10', swaps: ['Incline_Dumbbell_Press', 'Incline_Barbell_Press', 'Smith_Machine_Incline_Bench_Press'] },
@@ -634,12 +637,24 @@ const PROGRAM = {
   ] },
   ANY: { key: 'ANY', label: 'Class', short: 'Class', focus: 'Log any class or extra session', type: 'class', classes: Object.keys(CLASSES) }
 };
-const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'ANY'];
-const WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-const CORE = ['MON', 'WED', 'THU', 'FRI'];
+// The keys are only ids, kept from the old weekday version so saved history still matches:
+// MON = Lift A, WED = Lift B, FRI = Lift C, ANY = class. Any of them can be done on any day.
+const LIFTS = ['MON', 'WED', 'FRI'];
+const DAYS = [...LIFTS, 'ANY'];
+// every exercise in the app, for the full swap list
+const CATS = [
+  ['Chest', ['Incline_Dumbbell_Press', 'Incline_Barbell_Press', 'Leverage_Incline_Chest_Press', 'Smith_Machine_Incline_Bench_Press', 'Dumbbell_Bench_Press', 'Barbell_Bench_Press_-_Medium_Grip', 'Machine_Bench_Press', 'Decline_Dumbbell_Bench_Press', 'Pushups', 'Dips_-_Chest_Version', 'Cable_Crossover', 'Low_Cable_Crossover', 'Butterfly', 'Incline_Dumbbell_Flyes', 'Dumbbell_Flyes']],
+  ['Back', ['Dumbbell_Incline_Row', 'One-Arm_Dumbbell_Row', 'Seated_Cable_Rows', 'Inverted_Row', 'Wide-Grip_Lat_Pulldown', 'Close-Grip_Front_Lat_Pulldown', 'Pullups']],
+  ['Rear delts and posture', ['Face_Pull', 'Reverse_Machine_Flyes', 'Reverse_Flyes', 'Seated_Bent-Over_Rear_Delt_Raise', 'Band_Pull_Apart', 'External_Rotation_with_Cable']],
+  ['Triceps', ['Cable_Rope_Overhead_Triceps_Extension', 'Triceps_Pushdown_-_Rope_Attachment', 'Lying_Dumbbell_Tricep_Extension', 'Dips_-_Triceps_Version']],
+  ['Glutes and legs', ['Barbell_Hip_Thrust', 'Barbell_Glute_Bridge', 'Single_Leg_Glute_Bridge', 'Split_Squat_with_Dumbbells', 'Dumbbell_Lunges', 'Dumbbell_Step_Ups', 'Leg_Press']],
+  ['Core', ['Dead_Bug', 'Hanging_Knee_Raise', 'Ab_Roller', 'Plank', 'Side_Bridge']]
+];
+const TIMED = new Set(['Plank', 'Side_Bridge']);
+const PER_SIDE = new Set(['Split_Squat_with_Dumbbells', 'Dumbbell_Lunges', 'Dumbbell_Step_Ups', 'Single_Leg_Glute_Bridge']);
 const LETTERS = 'ABCDEF';
 /* COLOUR SYSTEM — the spectrum means ORDER: pink is first, yellow is last.
-   Weekdays Mon→Fri, exercises A1→C2, time through a session, effort 1→10.
+   Lifts A→C, exercises A1→C2, time through a session, effort 1→10.
    Orange accent (also the middle stop) stays the "act now" signal: Start, rest, overtime. */
 const SPEC = ['#F070B0', '#EC5050', '#FF5A1F', '#F5A845', '#FADF4F'];
 const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -649,7 +664,7 @@ function spec(t) {
   const a = rgbOf(SPEC[i]), b = rgbOf(SPEC[i + 1]);
   return '#' + a.map((v, j) => Math.round(v + (b[j] - v) * f).toString(16).padStart(2, '0')).join('');
 }
-const DAYC = { MON: SPEC[0], TUE: SPEC[1], WED: SPEC[2], THU: SPEC[3], FRI: SPEC[4] };
+const DAYC = { MON: SPEC[0], WED: SPEC[2], FRI: SPEC[4] }; // classes fall back to white
 const dayC = (k) => DAYC[k] || '#EDEAE2';
 function exColor(day, ex) { const xs = dayExs(day), i = xs.indexOf(ex); return spec(xs.length > 1 ? i / (xs.length - 1) : 0); }
 const fx = new Set(); // one-shot animation cues consumed by the next render
@@ -661,10 +676,10 @@ const CHK = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 
    ===================================================================== */
 const DEFAULTS = () => ({
   v: 4,
-  settings: { target: 45, restSec: 50, restMode: 'set', sound: true },
+  settings: { target: 45, restSec: 50, restMode: 'set', sound: true, goal: 3 },
   gmode: {}, setCount: {},
   viewDay: null, viewDate: null,
-  swaps: {}, plan: {}, open: {},
+  swaps: {}, todaySwaps: {}, plan: {}, open: {},
   lastLogged: {}, records: {}, history: [],
   session: null,
   warmup: { endsAt: null, done: {}, date: null },
@@ -714,8 +729,7 @@ function migrate(o, s) {
   } catch (e) {}
   return s;
 }
-let wiping = false;
-function save() { if (wiping) return; try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
 
 /* =====================================================================
    HELPERS
@@ -745,7 +759,16 @@ function e1rm(w, r) { return w * (1 + r / 30); }
 function meta(f) { return META[f] || { name: f.replace(/_/g, ' '), eq: 'machine', cue: 'Control the tempo and keep your core braced.' }; }
 function equip(f) { return EQUIP[meta(f).eq] || EQUIP.machine; }
 function isBW(f) { return meta(f).eq === 'bw'; }
-function folderOf(ex) { return state.swaps[ex.id] || ex.folder; }
+const usualOf = (ex) => state.swaps[ex.id] || ex.folder;                       // what this slot normally is
+function folderOf(ex) { return (state.todaySwaps || {})[ex.id] || usualOf(ex); } // what it is today
+// the slot's target, adjusted when the swapped-in exercise is timed, counted or per side
+function repsOf(ex) {
+  const f = folderOf(ex), timed = /s$/.test(ex.reps);
+  if (f === ex.folder) return ex.reps;
+  if (TIMED.has(f)) return timed ? ex.reps : '45s';
+  if (timed) return '10–12';
+  return /side/.test(ex.reps) && !PER_SIDE.has(f) ? ex.reps.replace('/side', '') : ex.reps;
+}
 function findEx(id) { for (const k of DAYS) { const d = PROGRAM[k]; if (!d.groups) continue; for (const g of d.groups) for (const ex of g.exercises) if (ex.id === id) return ex; } return null; }
 function groupOf(day, ex) { return day.groups.findIndex((g) => g.exercises.includes(ex)); }
 function dayExs(day) { return day.groups ? day.groups.flatMap((g) => g.exercises) : []; }
@@ -759,7 +782,7 @@ function wLabel(f, w) { if (w === '' || w == null) return null; if (isBW(f) && n
 /* ---------- sets & progression ---------- */
 function nextUp(list, w) { return list.find((v) => v > w + 1e-9); }
 function suggestion(ex) {
-  const f = folderOf(ex), rx = parseRx(ex.reps), last = state.lastLogged[f];
+  const f = folderOf(ex), rx = parseRx(repsOf(ex)), last = state.lastLogged[f];
   if (!last || !last.sets || last.sets.length < nSets(ex) || rx.unit !== 'reps') return null;
   const w = num(last.sets[0].w);
   if (!(w > 0)) return null;
@@ -768,7 +791,7 @@ function suggestion(ex) {
   return up ? { w: up, from: w } : null;
 }
 function freshSets(ex) {
-  const f = folderOf(ex), rx = parseRx(ex.reps), last = state.lastLogged[f], sug = suggestion(ex);
+  const f = folderOf(ex), rx = parseRx(repsOf(ex)), last = state.lastLogged[f], sug = suggestion(ex);
   return Array.from({ length: nSets(ex) }, (_, i) => {
     const prev = last && last.sets && last.sets.length ? (last.sets[i] || last.sets[last.sets.length - 1]) : null;
     let w = '';
@@ -839,23 +862,38 @@ function pace(el, done, total) {
 
 /* ---------- history ---------- */
 function weekEntries(d = new Date()) { const ws = weekStart(d).getTime(), we = ws + 7 * 86400000; return state.history.filter((h) => h.ts >= ws && h.ts < we); }
-function doneThisWeek() { return new Set(weekEntries().map((h) => h.day)); }
+function doneThisWeek() { return new Set(weekEntries().map((h) => (LIFTS.includes(h.day) ? h.day : 'ANY'))); }
+function lastOf(k) { return state.history.filter((h) => (k === 'ANY' ? !LIFTS.includes(h.day) : h.day === k)).reduce((a, h) => (!a || h.ts > a.ts ? h : a), null); }
 function streakWeeks() {
   const by = {};
   state.history.forEach((h) => { const k = weekStart(h.ts).getTime(); by[k] = (by[k] || 0) + 1; });
   const w = weekStart(new Date()); let n = 0;
-  if ((by[w.getTime()] || 0) >= 3) n++;
+  const goal = state.settings.goal;
+  if ((by[w.getTime()] || 0) >= goal) n++;
   w.setDate(w.getDate() - 7);
-  while ((by[w.getTime()] || 0) >= 3) { n++; w.setDate(w.getDate() - 7); }
+  while ((by[w.getTime()] || 0) >= goal) { n++; w.setDate(w.getDate() - 7); }
   return n;
 }
 function ago(ts) { const d = Math.floor((dayStart(now()) - dayStart(ts)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; }
 function backupDue() { return state.history.length >= 3 && (!state.lastExport || now() - state.lastExport > 7 * 86400000); }
-function defaultDay() {
-  const k = WD[new Date().getDay()];
-  if (PROGRAM[k]) return k;
-  const done = doneThisWeek();
-  return ['MON', 'WED', 'FRI'].find((d) => !done.has(d)) || 'ANY';
+// the lift after the last one logged: A → B → C → A, whatever the weekday
+function nextLift() {
+  const last = state.history.filter((h) => LIFTS.includes(h.day)).reduce((a, h) => (!a || h.ts > a.ts ? h : a), null);
+  return last ? LIFTS[(LIFTS.indexOf(last.day) + 1) % LIFTS.length] : LIFTS[0];
+}
+// "just today" swaps end with the lift they were made for, or at the end of the day
+function clearToday(ids) {
+  const t = state.todaySwaps || (state.todaySwaps = {});
+  (ids || Object.keys(t)).forEach((id) => { if (t[id]) { delete t[id]; delete state.plan[id]; } });
+}
+// new day: line up the next lift and drop yesterday's one-off swaps. Never during a session.
+function rollDay(force) {
+  const t = new Date().toDateString(), fresh = state.viewDate !== t;
+  if (state.session || !(fresh || force)) return false;
+  if (fresh) clearToday();
+  if (state.warmup.date !== t) state.warmup = { endsAt: null, done: {}, date: t };
+  state.viewDay = nextLift(); state.viewDate = t; save();
+  return true;
 }
 
 /* =====================================================================
@@ -1007,11 +1045,10 @@ function photosHtml(f) {
 }
 function renderHeader() {
   const host = $('#hdr-r');
-  const rs = '<button class="hdr-reset" data-act="restart" aria-label="Reset app and start from scratch">Reset</button>';
-  if (state.session) host.innerHTML = rs + `<span class="mini" id="hdr-rest" style="display:none"></span><span class="mini" id="hdr-clk">--:--</span>`;
+  if (state.session) host.innerHTML = `<span class="mini" id="hdr-rest" style="display:none"></span><span class="mini" id="hdr-clk">--:--</span>`;
   else {
     const st = streakWeeks();
-    host.innerHTML = rs + `<span class="mini"><small>${esc(dateLbl(now()))}</small></span><span class="mini"><i class="d ${st ? 'a' : 'o'}"></i>${st}<small>wk streak</small></span>`;
+    host.innerHTML = `<span class="mini"><small>${esc(dateLbl(now()))}</small></span><span class="mini"><i class="d ${st ? 'a' : 'o'}"></i>${st}<small>wk streak</small></span>`;
   }
 }
 function renderNav() {
@@ -1094,12 +1131,13 @@ function collapseOut(el, done) {
 }
 
 function daysHtml() {
-  const done = doneThisWeek(), today = WD[new Date().getDay()];
+  const done = doneThisWeek(), next = nextLift();
   return `<div class="days">${DAYS.map((k) => {
-    const d = PROGRAM[k], sel = state.viewDay === k;
-    const dot = done.has(k) ? 'c' : sel ? 'oc' : today === k ? 'm' : 'o';
-    return `<button class="day ${sel ? 'sel' : ''}" data-act="day" data-day="${k}" aria-label="${d.label}${today === k ? ', today' : ''}">
-      <span class="k">${k === 'ANY' ? '+' : k.charAt(0) + k.slice(1).toLowerCase()}</span><span class="t">${d.short}</span><i class="d ${dot}" style="--c:${dayC(k)}"></i></button>`;
+    const d = PROGRAM[k], sel = state.viewDay === k, last = lastOf(k);
+    const n = last ? Math.round((dayStart(now()) - dayStart(last.ts)) / 86400000) : null;
+    const when = k === next ? 'Next' : n == null ? '–' : n <= 0 ? 'Today' : n + 'd ago';
+    return `<button class="day ${sel ? 'sel' : ''}" data-act="day" data-day="${k}" aria-pressed="${sel}" aria-label="${d.label}, ${k === next ? 'next up' : n == null ? 'not done yet' : 'last done ' + ago(last.ts)}">
+      <span class="k">${d.short}</span><span class="t ${k === next ? 'nx' : ''}">${when}</span><i class="d ${done.has(k) ? 'c' : sel ? 'oc' : 'o'}" style="--c:${dayC(k)}"></i></button>`;
   }).join('')}</div>`;
 }
 
@@ -1190,15 +1228,16 @@ function isOpen(day, ex, act, gi) {
   return groupStraight(day, gi) ? act.ex.id === ex.id : act.gi === gi;
 }
 function exHtml(day, ex, act, gi) {
-  const f = folderOf(ex), m = meta(f), eq = equip(f), sets = getSets(ex), rx = parseRx(ex.reps);
+  const f = folderOf(ex), m = meta(f), eq = equip(f), sets = getSets(ex), rx = parseRx(repsOf(ex));
   const sess = !!state.session, allDone = sets.every((s) => s.done), doneN = sets.filter((s) => s.done).length;
   const isAct = !!act && act.ex.id === ex.id, open = isOpen(day, ex, act, gi);
   const last = state.lastLogged[f], sug = suggestion(ex);
   const lastW = last && last.sets && last.sets.length ? wLabel(f, last.sets[0].w) : null;
   const kg = (w) => (w && w !== 'BW' ? w + 'kg' : w || '—');
-  let sub = `${eq.label} · ${sets.length} × ${ex.reps}`;
+  let sub = `${eq.label} · ${sets.length} × ${repsOf(ex)}`;
   if (allDone) sub = `${kg(wLabel(f, sets[0].w))} × ${sets.map((s) => s.r).join(' · ')}`;
   else if (lastW) sub += ` · last ${kg(lastW)}`;
+  if ((state.todaySwaps || {})[ex.id]) sub += ' · today only';
   const code = (isAct ? `<i class="d c"></i>${ex.code}<em>Now</em>` : allDone ? `<i class="d s"></i>${ex.code}<em style="color:var(--muted)">Done</em>` : ex.code)
     + (sess && doneN && !allDone ? `<span class="ex-prog">${doneN}/${sets.length}</span>` : '');
 
@@ -1269,39 +1308,36 @@ function classHtml(day) {
    ===================================================================== */
 function renderWeek() {
   const ws = weekStart(new Date()), today = dayStart(new Date()), entries = weekEntries();
-  const coreDone = CORE.filter((k) => entries.some((h) => h.day === k)).length;
+  const goal = state.settings.goal, left = goal - entries.length, next = PROGRAM[nextLift()];
   const liftTime = entries.filter((h) => h.dur && h.kind === 'lift').reduce((a, h) => a + h.dur, 0);
   const vol = entries.reduce((a, h) => a + (h.vol || 0), 0);
   const end = new Date(ws); end.setDate(end.getDate() + 6);
   const fmtD = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const detail = (h) => [h.dur ? clock(h.dur) : '', h.kind === 'lift' && h.total ? `${h.sets}/${h.total} sets` : '', h.vol ? fmtT(h.vol) : '', h.rpe ? `effort ${h.rpe}` : ''].filter(Boolean).join(' · ') || 'Logged';
   let rows = '', strip = '';
   for (let i = 0; i < 7; i++) {
     const d = new Date(ws); d.setDate(d.getDate() + i);
-    const k = WD[d.getDay()], p = PROGRAM[k];
-    const hs = state.history.filter((h) => sameDay(h.ts, d));
-    const isToday = d.getTime() === today.getTime(), past = d < today;
-    let status, cls = '', dot, dc = dayC(k);
-    if (hs.length) { status = hs.map((h) => `${h.label}${h.dur ? ' · ' + clock(h.dur) : ''}${h.vol ? ' · ' + fmtT(h.vol) : ''}`).join(' / '); cls = 'acc'; dot = 'c'; dc = dayC(hs[0].day); }
-    else if (isToday) { status = 'Today'; dot = 'm'; }
-    else if (past && CORE.includes(k)) { status = 'Missed'; dot = 'm'; }
-    else { status = p ? p.focus : 'Rest day · optional class'; dot = 'o'; }
-    strip += `<div><i class="d ${dot}" style="--c:${dc}"></i>${k.charAt(0)}</div>`;
-    rows += `<button class="wk ${isToday ? 'today' : ''}" data-act="goto-day" data-day="${p ? k : 'ANY'}">
-      <span class="wk-d"><b>${k.charAt(0) + k.slice(1).toLowerCase()}</b><span>${d.getDate()}</span></span>
-      <span><span class="wk-t">${p ? esc(p.label) : 'Rest'}</span><span class="wk-s ${cls}">${esc(status)}</span></span><i class="d ${dot}" style="--c:${dc}"></i></button>`;
+    const wd = d.toLocaleDateString('en-GB', { weekday: 'short' });
+    const hs = entries.filter((h) => sameDay(h.ts, d)).sort((a, b) => a.ts - b.ts);
+    const isToday = d.getTime() === today.getTime(), dc = hs.length ? dayC(hs[0].day) : '';
+    strip += `<div><i class="d ${hs.length ? 'c' : isToday ? 'm' : 'o'}" style="--c:${dc}"></i>${wd.charAt(0)}</div>`;
+    const date = `<span class="wk-d"><b>${wd}</b><span>${d.getDate()}</span></span>`;
+    if (hs.length) rows += `<div class="wk ${isToday ? 'today' : ''}">${date}<span>${hs.map((h) => `<span class="wk-t">${esc(h.label)}</span><span class="wk-s">${esc(detail(h))}</span>`).join('')}</span><i class="d c" style="--c:${dc}"></i></div>`;
+    else if (isToday) rows += `<button class="wk today" data-act="goto-day" data-day="${next.key}">${date}<span><span class="wk-t">Today</span><span class="wk-s acc">Next up: ${esc(next.label)}</span></span><i class="d oc" style="--c:${dayC(next.key)}"></i></button>`;
+    else rows += `<div class="wk none">${date}</div>`;
   }
-  const refs = ['MON', 'WED', 'FRI'].map((k) => { const p = PROGRAM[k];
-    return `<div class="ref"><i class="d c" style="--c:${dayC(k)};margin-right:8px;vertical-align:1px"></i><b>${esc(p.label)}</b> <span class="lb" style="display:inline">${esc(p.focus)}</span><p>${dayExs(p).map((ex) => esc(meta(folderOf(ex)).name)).join(' · ')}</p></div>`; }).join('');
+  const refs = LIFTS.map((k) => { const p = PROGRAM[k];
+    return `<div class="ref"><i class="d c" style="--c:${dayC(k)};margin-right:8px;vertical-align:1px"></i><b>${esc(p.label)}</b> <span class="lb" style="display:inline">${esc(p.focus)}</span><p>${dayExs(p).map((ex) => esc(meta(usualOf(ex)).name)).join(' · ')}</p></div>`; }).join('');
   $('#view').innerHTML = `
   <section class="hero">
-    <div class="hero-top"><div class="h1">Week ${isoWeek(new Date())}<span class="m">${fmtD(ws)} – ${fmtD(end)}</span></div><span class="st">Core sessions</span></div>
-    <div class="hero-bot" style="padding-top:34px"><div class="hero-meta"><div class="lb">Sessions<b>${entries.length}</b></div><div class="lb">Lift time<b>${liftTime ? clock(liftTime) : '—'}</b></div><div class="lb">Volume<b>${vol ? fmtT(vol) : '—'}</b></div></div>
-      <span class="big ${coreDone >= 4 ? 'acc' : ''}">${coreDone}<span style="color:var(--muted)">/4</span></span></div>
+    <div class="hero-top"><div class="h1">Week ${isoWeek(new Date())}<span class="m">${fmtD(ws)} – ${fmtD(end)}</span></div><span class="st">Sessions</span></div>
+    <div class="hero-bot" style="padding-top:34px"><div class="hero-meta"><div class="lb">Next up<b>${esc(next.label)}</b></div><div class="lb">Lift time<b>${liftTime ? clock(liftTime) : '—'}</b></div><div class="lb">Volume<b>${vol ? fmtT(vol) : '—'}</b></div></div>
+      <span class="big ${left <= 0 ? 'acc' : ''}">${entries.length}<span style="color:var(--muted)">/${goal}</span></span></div>
     <div class="wk7">${strip}</div>
   </section>
-  <div class="sec"><h2>This week</h2><span class="r">Mon, Wed, Thu, Fri are core</span></div>
+  <div class="sec"><h2>This week</h2><span class="r">${left > 0 ? `${left} to go` : 'Goal reached'}</span></div>
   <div class="list">${rows}</div>
-  <div class="sec"><h2>Program</h2></div>
+  <div class="sec"><h2>Program</h2><span class="r">A → B → C, any day</span></div>
   <div class="list">${refs}</div>`;
 }
 
@@ -1356,8 +1392,8 @@ function renderLog() {
     <div style="height:22px"></div>
   </section>
   <div class="tiles">
-    <div class="tile"><div class="lb">Streak<b>Weeks with 3+</b></div><div class="n ${streak ? 'acc' : ''}">${streak}<small>wk</small></div></div>
-    <div class="tile"><div class="lb">This week<b>Sessions</b></div><div class="n">${weekEntries().length}<small>/4</small></div></div>
+    <div class="tile"><div class="lb">Streak<b>Weeks with ${st.goal}+</b></div><div class="n ${streak ? 'acc' : ''}">${streak}<small>wk</small></div></div>
+    <div class="tile"><div class="lb">This week<b>Sessions</b></div><div class="n">${weekEntries().length}<small>/${st.goal}</small></div></div>
     <div class="tile"><div class="lb">Average lift<b>Target ${st.target}:00</b></div><div class="n ${avg && avg > T ? 'acc' : ''}">${avg ? clock(avg) : '--:--'}</div></div>
     <div class="tile"><div class="lb">On target<b>Within ${st.target} min</b></div><div class="n">${onT == null ? '--' : onT}<small>%</small></div></div>
   </div>
@@ -1365,7 +1401,7 @@ function renderLog() {
   <div class="chart">${durChart}</div>
   <div class="sec"><h2>Weekly volume</h2><span class="r">8 weeks</span></div>
   <div class="chart">${volChart}</div>
-  <div class="sec"><h2>Last 28 days</h2><span class="r">${['MON', 'TUE', 'WED', 'THU', 'FRI'].map((k) => `<i class="d c" style="--c:${dayC(k)};margin-left:9px"></i> ${k.charAt(0)}`).join('')}</span></div>
+  <div class="sec"><h2>Last 28 days</h2><span class="r">${DAYS.map((k) => `<i class="d c" style="--c:${dayC(k)};margin-left:9px"></i> ${k === 'ANY' ? 'Class' : PROGRAM[k].label.slice(-1)}`).join('')}</span></div>
   <div class="cal">${cal}</div>
   <div class="sec"><h2>Records</h2><span class="r">Best estimated 1RM</span></div>
   ${recs.length ? `<div class="recs">${recs.map(([f, r]) => `
@@ -1377,9 +1413,10 @@ function renderLog() {
     <div class="hist"><div><div class="a"><i class="d c" style="--c:${dayC(h.day)};margin-right:8px;vertical-align:1px"></i>${esc(h.label)}</div><div class="b">${esc(dateLbl(h.ts))}${h.kind === 'lift' && h.total ? ` · ${h.sets}/${h.total} sets` : ''}${h.rpe ? ` · effort ${h.rpe}` : ''}</div></div>
     <div class="m ${h.dur && h.kind === 'lift' && h.dur > T ? 'acc' : ''}">${h.dur ? clock(h.dur) : '—'}<small>${h.vol ? fmtT(h.vol) : h.kind === 'class' ? 'class' : ''}</small></div>
     <button class="x" data-act="del-hist" data-id="${h.id}" aria-label="Delete entry">×</button></div>`).join('')}</div>`
-    : '<div class="blk empty">No sessions yet. Start the clock on a lift day.</div>'}
+    : '<div class="blk empty">No sessions yet. Start the clock on any lift.</div>'}
   <div class="sec"><h2>Settings</h2></div>
   <div class="list">
+    <div class="setline"><span class="lb">Weekly goal</span>${seg2('goal', [2, 3, 4], st.goal, (v) => v)}</div>
     <div class="setline"><span class="lb">Superset rest</span>${seg2('rest-mode', ['set', 'round'], st.restMode, (v) => (v === 'set' ? 'Every set' : 'Each round'))}</div>
     <div class="setline"><span class="lb">Sound</span>${seg2('sound', ['on', 'off'], st.sound ? 'on' : 'off', (v) => (v === 'on' ? 'On' : 'Off'))}</div>
     <div class="setline"><span class="lb">Data</span><div class="seg2"><button data-act="export">Export</button><button data-act="import">Import</button><button data-act="reset">Reset</button></div></div>
@@ -1459,13 +1496,21 @@ function showSummary(h) {
     ${prog.length ? `<div class="sum-list"><div><span class="lb">Next time</span><span></span></div>${prog.map((p) => `<div><span>${esc(meta(folderOf(p.ex)).name)}</span><span>↑ ${fmtW(p.s.w)}kg</span></div>`).join('')}</div>` : ''}
     <button class="fb cream wide" style="margin-top:18px" data-act="close">Done</button>`);
 }
+let swapMode = 'today';
+function swapRow(ex, f) {
+  const tag = f === usualOf(ex) ? 'Usual · ' : '';
+  return `<button class="swap" data-act="do-swap" data-ex="${ex.id}" data-f="${esc(f)}">
+      <span class="im"><img crossorigin="anonymous" src="${imgUrl(f, 0)}" alt="" loading="lazy" onerror="this.style.display='none'" /></span>
+      <span><span class="t">${esc(meta(f).name)}</span><span class="s">${tag}${esc(equip(f).label)} · ${esc(meta(f).cue)}</span></span><i class="d ${f === folderOf(ex) ? 'a' : 'o'}"></i></button>`;
+}
+const swapOpts = (ex) => [usualOf(ex), ex.folder, folderOf(ex), ...(ex.swaps || [])].filter((v, i, a) => a.indexOf(v) === i);
 function openSwap(exId) {
   const ex = findEx(exId); if (!ex) return;
-  const cur = folderOf(ex), opts = [ex.folder, ...(ex.swaps || [])].filter((v, i, a) => a.indexOf(v) === i);
-  openSheet(`<div class="sheet-h"><div class="h1">Swap ${ex.code}<span class="m">${esc(meta(cur).name)}</span></div><button class="tb" data-act="close">Close</button></div>
-    ${opts.map((f) => `<button class="swap" data-act="do-swap" data-ex="${exId}" data-f="${esc(f)}">
-      <span class="im"><img crossorigin="anonymous" src="${imgUrl(f, 0)}" alt="" loading="lazy" onerror="this.style.display='none'" /></span>
-      <span><span class="t">${esc(meta(f).name)}</span><span class="s">${esc(equip(f).label)} · ${esc(meta(f).cue)}</span></span><i class="d ${f === cur ? 'a' : 'o'}"></i></button>`).join('')}`);
+  swapMode = 'today';
+  openSheet(`<div class="sheet-h"><div class="h1">Swap ${ex.code}<span class="m">${esc(meta(folderOf(ex)).name)}</span></div><button class="tb" data-act="close">Close</button></div>
+    <div class="seg2" id="swap-mode" role="group" aria-label="How long to swap for">${[['today', 'Just today'], ['always', 'Always']].map(([v, l]) => `<button data-act="swap-mode" data-v="${v}" class="${v === swapMode ? 'sel' : ''}" aria-pressed="${v === swapMode}">${l}</button>`).join('')}</div>
+    <div class="swap-l">${swapOpts(ex).map((f) => swapRow(ex, f)).join('')}</div>
+    <div id="swap-more"><button class="fb line wide" data-act="swap-more" data-ex="${exId}">More exercises</button></div>`);
 }
 
 /* =====================================================================
@@ -1508,7 +1553,7 @@ function scrollToActive() {
 function discardSession() {
   const s = state.session; if (!s) return;
   dayExs(PROGRAM[s.day]).forEach((ex) => { delete state.plan[ex.id]; delete state.open[ex.id]; });
-  state.session = null; keepAwake(false); fx.add('bars'); save(); render(); viewIn(); window.scrollTo({ top: 0 });
+  state.session = null; rollDay(); keepAwake(false); fx.add('bars'); save(); render(); viewIn(); window.scrollTo({ top: 0 });
   toast('Session discarded');
 }
 async function finishSession() {
@@ -1529,7 +1574,7 @@ async function finishSession() {
   const dur = Math.round(elapsed());
   let vol = 0; const prs = [], detail = [];
   exs.forEach((ex) => {
-    const f = folderOf(ex), rx = parseRx(ex.reps);
+    const f = folderOf(ex), rx = parseRx(repsOf(ex));
     const ds = getSets(ex).filter((x) => x.done).map((x) => ({ w: num(x.w), r: num(x.r) }));
     if (!ds.length) return;
     detail.push({ f, sets: ds });
@@ -1546,6 +1591,7 @@ async function finishSession() {
   state.history.unshift(entry);
   exs.forEach((ex) => { delete state.plan[ex.id]; delete state.open[ex.id]; });
   state.session = null;
+  clearToday(exs.map((ex) => ex.id)); rollDay(true);
   keepAwake(false); fx.add('bars'); save(); render(); viewIn(); window.scrollTo({ top: 0 });
   showSummary(entry);
 }
@@ -1702,7 +1748,7 @@ const ACT = {
     if (row.done) { row.done = false; stopRest(); save(); renderProg(); renderInst(); syncRest(); return; }
     const gi = groupOf(day, ex);
     row.done = true; row.t = now();
-    if (row.r === '' || row.r == null) row.r = parseRx(ex.reps).lo;
+    if (row.r === '' || row.r == null) row.r = parseRx(repsOf(ex)).lo;
     for (let j = i + 1; j < sets.length; j++) if (!sets[j].done && (sets[j].w === '' || sets[j].w == null)) sets[j].w = row.w;
     if (sets.every((x) => x.done)) { if (s.focus === ex.id) s.focus = null; delete state.open[ex.id]; }
     s.lastStep = { gi, round: i };
@@ -1715,7 +1761,7 @@ const ACT = {
   },
   cex(t) {
     const s = state.session; if (!s) return;
-    const day = sessionDay(), ex = findEx(t.dataset.ex), sets = getSets(ex), gi = groupOf(day, ex), rx = parseRx(ex.reps);
+    const day = sessionDay(), ex = findEx(t.dataset.ex), sets = getSets(ex), gi = groupOf(day, ex), rx = parseRx(repsOf(ex));
     sets.forEach((x) => { if (!x.done) { x.done = true; x.t = now(); if (x.r === '' || x.r == null) x.r = rx.lo; } });
     if (s.focus === ex.id) s.focus = null;
     delete state.open[ex.id];
@@ -1757,13 +1803,29 @@ const ACT = {
     fx.add('w:' + pk.exId); fxW = pk.i; applyWeight(findEx(pk.exId), pk.i, Math.round(v * 100) / 100); closeSheet(); renderProg(); buzz([10, 60, 10]);
   },
   swap(t) { openSwap(t.dataset.ex); },
+  'swap-mode'(t) { swapMode = t.dataset.v; $$('#swap-mode button').forEach((b) => { const on = b === t; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); },
+  'swap-more'(t) {
+    const ex = findEx(t.dataset.ex), have = new Set(swapOpts(ex));
+    // start with the muscle group this slot trains
+    const cats = CATS.slice().sort((a, b) => b[1].includes(ex.folder) - a[1].includes(ex.folder));
+    $('#swap-more').innerHTML = cats.map(([name, fs]) => {
+      const rest = fs.filter((f) => !have.has(f));
+      return rest.length ? `<div class="swap-cat">${name}</div>${rest.map((f) => swapRow(ex, f)).join('')}` : '';
+    }).join('');
+  },
   async 'do-swap'(t) {
-    const ex = findEx(t.dataset.ex), f = t.dataset.f;
-    if (f === folderOf(ex)) { closeSheet(); return; }
-    if (getSets(ex).some((s) => s.done) && !(await ask('Swap exercise?', 'Sets already logged for this slot will be cleared.', 'Swap'))) return;
-    if (f === ex.folder) delete state.swaps[ex.id]; else state.swaps[ex.id] = f;
-    state.plan[ex.id] = freshSets(ex);
-    save(); closeSheet(); renderSession(); toast('Swapped · ' + meta(f).name);
+    const ex = findEx(t.dataset.ex), f = t.dataset.f, mode = swapMode, was = folderOf(ex);
+    if (f === was && (mode === 'today' || f === usualOf(ex))) { closeSheet(); return; }
+    if (f !== was && getSets(ex).some((s) => s.done) && !(await ask('Swap exercise?', 'Sets already logged for this slot will be cleared.', 'Swap'))) return;
+    if (!state.todaySwaps) state.todaySwaps = {};
+    delete state.todaySwaps[ex.id];
+    if (mode === 'always') { if (f === ex.folder) delete state.swaps[ex.id]; else state.swaps[ex.id] = f; }
+    else if (f !== usualOf(ex)) state.todaySwaps[ex.id] = f;
+    if (f !== was) state.plan[ex.id] = freshSets(ex);
+    const s = state.session, a = s && s.rest && activeStep(sessionDay());
+    if (a) s.rest.next = { code: a.ex.code, name: meta(folderOf(a.ex)).name, set: a.idx + 1 };
+    save(); closeSheet(); renderSession(); syncRest(); tick();
+    toast(`${mode === 'always' ? 'From now on' : state.todaySwaps[ex.id] ? 'Just today' : 'Back to usual'} · ${meta(f).name}`);
   },
   photo(t) {
     const f = t.dataset.f, m = meta(f), lb = $('#lightbox');
@@ -1784,7 +1846,7 @@ const ACT = {
   async 'del-hist'(t) {
     const h = state.history.find((x) => x.id === t.dataset.id); if (!h) return;
     if (!(await ask('Delete entry?', `${h.label} on ${dateLbl(h.ts)} will be removed from history.`, 'Delete'))) return;
-    state.history = state.history.filter((x) => x.id !== h.id); save(); render();
+    state.history = state.history.filter((x) => x.id !== h.id); rollDay(true); save(); render();
   },
   gmode(t) {
     const day = sessionDay(), gi = +t.dataset.g, key = `${day.key}:${gi}`, v = t.dataset.v;
@@ -1796,6 +1858,7 @@ const ACT = {
     fx.add('act'); fx.add('gsw:' + gi); buzz(10); save(); renderInst(); renderProg();
     toast(v === 'straight' ? `${LETTERS[gi]} · single sets` : `${LETTERS[gi]} · superset`);
   },
+  goal(t) { state.settings.goal = +t.dataset.v; save(); renderHeader(); renderLog(); toast(`Goal · ${t.dataset.v} sessions a week`); },
   'rest-mode'(t) { state.settings.restMode = t.dataset.v; save(); renderLog(); },
   sound(t) { state.settings.sound = t.dataset.v === 'on'; save(); renderLog(); if (state.settings.sound) beep(880, 0.08); },
   async export() {
@@ -1814,15 +1877,9 @@ const ACT = {
     state.lastExport = now(); save(); if (tab === 'log') renderLog(); toast('Backup saved');
   },
   import() { $('#imp').click(); },
-  async restart() {
-    if (!(await ask('Start from scratch?', 'Clears every session, weight, record and setting on this device, then reloads the app.', 'Reset'))) return;
-    wiping = true; keepAwake(false);
-    try { localStorage.removeItem(STORE); localStorage.removeItem(OLD_STORE); } catch (e) {}
-    location.reload();
-  },
   async reset() {
     if (!(await ask('Reset everything?', 'History, records and weights will be wiped from this device. Export first if you want a backup.', 'Reset'))) return;
-    keepAwake(false); state = DEFAULTS(); state.viewDay = defaultDay(); state.viewDate = new Date().toDateString();
+    keepAwake(false); state = DEFAULTS(); rollDay(true);
     save(); render(); toast('Data cleared');
   }
 };
@@ -1842,7 +1899,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeSheet(); ACT['close-lb'](); }
 });
 document.addEventListener('pointerdown', () => { unlockAudio(); if (state.session && !wakeLock) keepAwake(true); }, { passive: true });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { tick(); syncRest(); if (state.session) keepAwake(true); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (rollDay()) render(); tick(); syncRest(); if (state.session) keepAwake(true); } });
 $('#imp').addEventListener('change', (e) => {
   const file = e.target.files && e.target.files[0]; if (!file) return;
   const rd = new FileReader();
@@ -1853,7 +1910,7 @@ $('#imp').addEventListener('change', (e) => {
       if (!(await ask('Import backup?', `Replaces this device's data with ${obj.history.length} sessions from the file.`, 'Import'))) return;
       const base = DEFAULTS();
       state = Object.assign(base, obj, { settings: Object.assign(base.settings, obj.settings || {}), warmup: Object.assign(base.warmup, obj.warmup || {}), cls: Object.assign(base.cls, obj.cls || {}) });
-      save(); render(); toast('Backup imported');
+      rollDay(true); save(); render(); toast('Backup imported');
     } catch (err) { toast('Not a valid backup file'); }
     e.target.value = '';
   };
@@ -1865,9 +1922,9 @@ $('#imp').addEventListener('change', (e) => {
    ===================================================================== */
 (function boot() {
   const todayStr = new Date().toDateString();
-  if (!state.viewDay || state.viewDate !== todayStr) { state.viewDay = defaultDay(); state.viewDate = todayStr; }
-  if (state.warmup.date !== todayStr) state.warmup = { endsAt: null, done: {}, date: todayStr };
   if (state.session && !PROGRAM[state.session.day]) state.session = null;
+  // first run after the weekday version: move to the rotation
+  rollDay(!state.rotation || !PROGRAM[state.viewDay]); state.rotation = 1;
   const nudge = backupDue() && state.nudgedOn !== todayStr && !state.session;
   if (nudge) state.nudgedOn = todayStr;
   fx.add('bars'); save(); render(); viewIn();
