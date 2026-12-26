@@ -168,15 +168,29 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 18px 20px}
 .hero-meta{display:grid;gap:12px;min-width:104px;flex:1 1 auto}
 .hero-bot>.big{flex:none}
+.hero-bot>.big:not(.ot){font-size:clamp(50px,calc(36vw - 61px),96px)}
 .big.ot{font-size:clamp(44px,calc(36vw - 67px),84px)}
 .big.ot.long{font-size:clamp(36px,calc(23vw - 33px),70px)}
 .big-btn{display:block}
-.setdots{display:flex;align-items:center;gap:clamp(3px,calc(3vw - 6.6px),5px);padding:15px 18px;border-top:1px solid var(--line)}
-.setdots .gap{width:7px}
-.setdots .n{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
-.setdots .d{width:clamp(7px,2.55vw,10px);height:clamp(7px,2.55vw,10px)}
+.setdots{display:flex;align-items:center;gap:12px;padding:15px 18px;border-top:1px solid var(--line)}
+.sd{flex:1;min-width:0;display:flex;align-items:center;gap:clamp(2px,calc(3vw - 7.6px),4px)}
+.sd .d{min-width:5px}
+.sd .gap{flex:0 1 6px}
+.sd .d{flex:0 1 10px;width:auto;height:auto;aspect-ratio:1}
+.sd.many{flex-wrap:wrap;gap:5px}
+.sd.many .d{flex:none;width:8px}
+.setdots>.n{flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
 
 /* days */
+.wks{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-left:4px}
+.wks .seg2{grid-auto-columns:64px}
+.wks .seg2 button{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-weight:500}
+.wks .d{width:6px;height:6px}
+.add-ex{margin-top:18px}
+#add-list{min-height:62vh}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.chips button{min-height:44px;padding:0 12px;background:var(--block);font-size:13px;font-weight:600;color:var(--muted)}
+.chips button.sel{background:var(--cream);color:var(--ink)}
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
 .day{transition:background .3s ease;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 0 11px}
 .day .k{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
@@ -523,10 +537,10 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* ---------- mono data labels ---------- */
-.lb,.cell .cap,.sets-h span,.hero-top .st,.setdots .n,.sec .r,.grp-h .r,.ph .n,.xlab span,.legend,.cal .h,.thr span,
+.lb,.cell .cap,.sets-h span,.hero-top .st,.setdots>.n,.sec .r,.grp-h .r,.ph .n,.xlab span,.legend,.cal .h,.thr span,
 .tb-l small,.tb-rest small,.mini small,.wc small,.wu-item .q,.hist .b,.hist .m small,.rec .s,.day .t,.ex-sub,.ex-prog,.set-add{font-family:var(--mono);font-weight:400;letter-spacing:0}
 .lb,.cell .cap,.sets-h span,.hero-top .st,.ph .n,.cal .h,.day .t{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.setdots .n,.sec .r,.grp-h .r,.tb-l small,.tb-rest small,.mini small,.wu-item .q,.hist .b,.rec .s,.legend,.xlab span{font-size:11.5px}
+.setdots>.n,.sec .r,.grp-h .r,.tb-l small,.tb-rest small,.mini small,.wu-item .q,.hist .b,.rec .s,.legend,.xlab span{font-size:11.5px}
 .lb b,.cell .cap b{font-family:var(--sans);text-transform:none;letter-spacing:-.01em}
 .ph .n{color:var(--text-2)}
 .wc small{font-size:9px;font-weight:500}
@@ -573,7 +587,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
    DATA
    ===================================================================== */
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 const STORE = 'huahin45_v4';
 // two exercises live under different folder names in the photo library
 const IMG_ALIAS = { Incline_Barbell_Press: 'Barbell_Incline_Bench_Press_-_Medium_Grip', Hanging_Knee_Raise: 'Knee_Hip_Raise_On_Parallel_Bars' };
@@ -632,7 +646,16 @@ const META = {
   Split_Squat_with_Dumbbells: { name: 'Bulgarian split squat', eq: 'db', cue: 'Upright torso; light to moderate load for maintenance.' },
   Dumbbell_Lunges: { name: 'Dumbbell lunges', eq: 'db', cue: 'Controlled step; knee tracks smoothly over toes.' },
   Leg_Press: { name: 'Leg press', eq: 'machine', cue: 'Keep the tailbone glued to the pad at the bottom.' },
-  Side_Bridge: { name: 'Side plank', eq: 'bw', cue: 'Straight line from ear through hip to ankle.' }
+  Side_Bridge: { name: 'Side plank', eq: 'bw', cue: 'Straight line from ear through hip to ankle.' },
+  Goblet_Squat: { name: 'Goblet squat', eq: 'db', cue: 'Hold it tight to the chest, stay tall and stop before the pelvis tucks under.' },
+  Dumbbell_Squat: { name: 'Dumbbell squat', eq: 'db', cue: 'Ribs stacked over hips; sit between the heels with a neutral spine.' },
+  Seated_Leg_Curl: { name: 'Leg curl machine', eq: 'machine', cue: 'Hips pinned to the seat; curl smoothly without arching the lower back.' },
+  Lying_Leg_Curls: { name: 'Lying leg curl', eq: 'machine', cue: 'Press the hips into the pad so the lower back stays flat.' },
+  Seated_Dumbbell_Press: { name: 'Seated dumbbell shoulder press', eq: 'db', cue: 'Back supported, ribs down; press slightly in front of the ears.' },
+  Side_Lateral_Raise: { name: 'Lateral raise', eq: 'db', cue: 'Light weight; lead with the elbows and stop at shoulder height.' },
+  Dumbbell_Bicep_Curl: { name: 'Dumbbell curl', eq: 'db', cue: 'Elbows by the ribs; stand tall and do not lean back.' },
+  Hammer_Curls: { name: 'Hammer curl', eq: 'db', cue: 'Palms facing in, shoulders down, no swinging.' },
+  Standing_Calf_Raises: { name: 'Standing calf raise', eq: 'machine', cue: 'Tall posture, glutes on; full stretch and a pause at the top.' }
 };
 
 const range = (a, b, s) => { const r = []; for (let v = a; v <= b + 1e-9; v = Math.round((v + s) * 100) / 100) r.push(v); return r; };
@@ -653,58 +676,111 @@ const CLASSES = {
   swim:          { name: 'Swim relax', desc: 'Rooftop pool. Spine decompression, easy on shoulders.' }
 };
 
+// One lift. Its blocks are the program plus anything added with "Add exercise".
+const lift = (key, week, label, focus, base) => ({ key, week, label, short: label, focus, type: 'lift', base,
+  get groups() {
+    const b = state.prog === 2 ? base : V9[key] || base, x = (state.extras || {})[key] || [];
+    x.forEach((e, i) => { e.code = LETTERS[b.length] + (i + 1); });
+    return x.length ? [...b, { label: 'Added', exercises: x, extra: true }] : b;
+  } });
 const PROGRAM = {
-  MON: { key: 'MON', label: 'Lift A', short: 'Lift A', focus: 'Chest, upper back, glutes', type: 'lift', groups: [
-    { label: 'Push / pull', exercises: [
-      { id: 'mon_a1', code: 'A1', folder: 'Incline_Dumbbell_Press', sets: 4, reps: '8–10', swaps: ['Incline_Barbell_Press', 'Dumbbell_Bench_Press', 'Machine_Bench_Press'] },
-      { id: 'mon_a2', code: 'A2', folder: 'Dumbbell_Incline_Row', sets: 4, reps: '8–10', swaps: ['One-Arm_Dumbbell_Row', 'Seated_Cable_Rows', 'Inverted_Row'] } ] },
-    { label: 'Chest fly / posture', exercises: [
-      { id: 'mon_b1', code: 'B1', folder: 'Cable_Crossover', sets: 3, reps: '12–15', swaps: ['Butterfly', 'Incline_Dumbbell_Flyes', 'Dumbbell_Flyes'] },
-      { id: 'mon_b2', code: 'B2', folder: 'Face_Pull', sets: 3, reps: '12–15', swaps: ['Reverse_Flyes', 'Band_Pull_Apart', 'External_Rotation_with_Cable'] } ] },
-    { label: 'Glutes / anti-arch core', exercises: [
-      { id: 'mon_c1', code: 'C1', folder: 'Barbell_Hip_Thrust', sets: 3, reps: '10–12', swaps: ['Barbell_Glute_Bridge', 'Dumbbell_Step_Ups', 'Single_Leg_Glute_Bridge'] },
-      { id: 'mon_c2', code: 'C2', folder: 'Dead_Bug', sets: 3, reps: '10–12', swaps: ['Hanging_Knee_Raise', 'Ab_Roller', 'Plank'] } ] }
-  ] },
-  WED: { key: 'WED', label: 'Lift B', short: 'Lift B', focus: 'Chest, posture, arms & core', type: 'lift', groups: [
-    { label: 'Push / vertical pull', exercises: [
-      { id: 'wed_a1', code: 'A1', folder: 'Dumbbell_Bench_Press', sets: 4, reps: '8–10', swaps: ['Barbell_Bench_Press_-_Medium_Grip', 'Pushups', 'Machine_Bench_Press'] },
-      { id: 'wed_a2', code: 'A2', folder: 'Wide-Grip_Lat_Pulldown', sets: 4, reps: '8–10', swaps: ['Pullups', 'Close-Grip_Front_Lat_Pulldown', 'Inverted_Row'] } ] },
-    { label: 'Upper chest / row', exercises: [
-      { id: 'wed_b1', code: 'B1', folder: 'Low_Cable_Crossover', sets: 3, reps: '12', swaps: ['Incline_Dumbbell_Flyes', 'Butterfly', 'Cable_Crossover'] },
-      { id: 'wed_b2', code: 'B2', folder: 'Seated_Cable_Rows', sets: 3, reps: '12', swaps: ['One-Arm_Dumbbell_Row', 'Dumbbell_Incline_Row', 'Inverted_Row'] } ] },
+  MON: lift('MON', 1, 'Lift A', 'Quads, upper chest, back', [
+    { label: 'Squat / incline press', exercises: [
+      { id: 'mon_a1', code: 'A1', folder: 'Goblet_Squat', sets: 3, reps: '10–12', swaps: ['Leg_Press', 'Dumbbell_Squat'] },
+      { id: 'mon_a2', code: 'A2', folder: 'Incline_Dumbbell_Press', sets: 4, reps: '8–10', swaps: ['Incline_Barbell_Press', 'Machine_Bench_Press'] } ] },
+    { label: 'Row / single leg', exercises: [
+      { id: 'mon_b1', code: 'B1', folder: 'Dumbbell_Incline_Row', sets: 4, reps: '8–10', swaps: ['Seated_Cable_Rows', 'One-Arm_Dumbbell_Row'] },
+      { id: 'mon_b2', code: 'B2', folder: 'Dumbbell_Step_Ups', sets: 3, reps: '10/side', swaps: ['Dumbbell_Lunges', 'Split_Squat_with_Dumbbells'] } ] },
+    { label: 'Chest fly / core', exercises: [
+      { id: 'mon_c1', code: 'C1', folder: 'Cable_Crossover', sets: 3, reps: '12–15', swaps: ['Butterfly', 'Dumbbell_Flyes'] },
+      { id: 'mon_c2', code: 'C2', folder: 'Dead_Bug', sets: 3, reps: '10–12', swaps: ['Hanging_Knee_Raise', 'Plank'] } ] }
+  ]),
+  WED: lift('WED', 1, 'Lift B', 'Glutes, lats, rear delts', [
+    { label: 'Glutes / press', exercises: [
+      { id: 'wed_a1', code: 'A1', folder: 'Barbell_Hip_Thrust', sets: 3, reps: '10–12', swaps: ['Barbell_Glute_Bridge', 'Single_Leg_Glute_Bridge'] },
+      { id: 'wed_a2', code: 'A2', folder: 'Dumbbell_Bench_Press', sets: 4, reps: '8–10', swaps: ['Machine_Bench_Press', 'Pushups'] } ] },
+    { label: 'Pulldown / single leg', exercises: [
+      { id: 'wed_b1', code: 'B1', folder: 'Wide-Grip_Lat_Pulldown', sets: 4, reps: '8–10', swaps: ['Close-Grip_Front_Lat_Pulldown', 'Pullups'] },
+      { id: 'wed_b2', code: 'B2', folder: 'Dumbbell_Lunges', sets: 3, reps: '10/side', swaps: ['Dumbbell_Step_Ups', 'Split_Squat_with_Dumbbells'] } ] },
     { label: 'Rear delts / triceps', exercises: [
-      { id: 'wed_c1', code: 'C1', folder: 'Reverse_Machine_Flyes', sets: 3, reps: '12–15', swaps: ['Face_Pull', 'Seated_Bent-Over_Rear_Delt_Raise', 'Reverse_Flyes'] },
-      { id: 'wed_c2', code: 'C2', folder: 'Cable_Rope_Overhead_Triceps_Extension', sets: 3, reps: '12–15', swaps: ['Triceps_Pushdown_-_Rope_Attachment', 'Lying_Dumbbell_Tricep_Extension', 'Dips_-_Triceps_Version'] } ] }
-  ] },
-  FRI: { key: 'FRI', label: 'Lift C', short: 'Lift C', focus: 'Full body, chest finishers', type: 'lift', groups: [
-    { label: 'Incline / single-arm row', exercises: [
-      { id: 'fri_a1', code: 'A1', folder: 'Leverage_Incline_Chest_Press', sets: 4, reps: '8–10', swaps: ['Incline_Dumbbell_Press', 'Incline_Barbell_Press', 'Smith_Machine_Incline_Bench_Press'] },
-      { id: 'fri_a2', code: 'A2', folder: 'One-Arm_Dumbbell_Row', sets: 4, reps: '8–10', swaps: ['Dumbbell_Incline_Row', 'Seated_Cable_Rows', 'Inverted_Row'] } ] },
-    { label: 'Finisher / posture', exercises: [
-      { id: 'fri_b1', code: 'B1', folder: 'Dips_-_Chest_Version', sets: 3, reps: '10–12', swaps: ['Pushups', 'Decline_Dumbbell_Bench_Press', 'Cable_Crossover'] },
-      { id: 'fri_b2', code: 'B2', folder: 'Face_Pull', sets: 3, reps: '12–15', swaps: ['Reverse_Machine_Flyes', 'Reverse_Flyes', 'Band_Pull_Apart'] } ] },
-    { label: 'Upright legs / core', exercises: [
-      { id: 'fri_c1', code: 'C1', folder: 'Split_Squat_with_Dumbbells', sets: 3, reps: '10/side', swaps: ['Dumbbell_Lunges', 'Dumbbell_Step_Ups', 'Leg_Press'] },
-      { id: 'fri_c2', code: 'C2', folder: 'Plank', sets: 3, reps: '45s', swaps: ['Dead_Bug', 'Hanging_Knee_Raise', 'Side_Bridge'] } ] }
-  ] },
+      { id: 'wed_c1', code: 'C1', folder: 'Reverse_Machine_Flyes', sets: 3, reps: '12–15', swaps: ['Face_Pull', 'Reverse_Flyes'] },
+      { id: 'wed_c2', code: 'C2', folder: 'Cable_Rope_Overhead_Triceps_Extension', sets: 3, reps: '12–15', swaps: ['Triceps_Pushdown_-_Rope_Attachment'] } ] }
+  ]),
+  FRI: lift('FRI', 1, 'Lift C', 'Single leg, back, hamstrings', [
+    { label: 'Single leg / incline press', exercises: [
+      { id: 'fri_a1', code: 'A1', folder: 'Split_Squat_with_Dumbbells', sets: 3, reps: '10/side', swaps: ['Dumbbell_Lunges', 'Leg_Press'] },
+      { id: 'fri_a2', code: 'A2', folder: 'Leverage_Incline_Chest_Press', sets: 4, reps: '8–10', swaps: ['Incline_Dumbbell_Press', 'Incline_Barbell_Press'] } ] },
+    { label: 'Row / hamstrings', exercises: [
+      { id: 'fri_b1', code: 'B1', folder: 'One-Arm_Dumbbell_Row', sets: 4, reps: '8–10', swaps: ['Dumbbell_Incline_Row', 'Seated_Cable_Rows'] },
+      { id: 'fri_b2', code: 'B2', folder: 'Seated_Leg_Curl', sets: 3, reps: '12', swaps: ['Lying_Leg_Curls', 'Barbell_Hip_Thrust'] } ] },
+    { label: 'Dips / core', exercises: [
+      { id: 'fri_c1', code: 'C1', folder: 'Dips_-_Chest_Version', sets: 3, reps: '10–12', swaps: ['Pushups', 'Cable_Crossover'] },
+      { id: 'fri_c2', code: 'C2', folder: 'Plank', sets: 3, reps: '45s', swaps: ['Dead_Bug', 'Side_Bridge'] } ] }
+  ]),
+  MON2: lift('MON2', 2, 'Lift A2', 'Quads, upper chest, back', [
+    { label: 'Leg press / incline press', exercises: [
+      { id: 'w2_mon_a1', code: 'A1', folder: 'Leg_Press', sets: 3, reps: '10–12', swaps: ['Goblet_Squat', 'Dumbbell_Squat'] },
+      { id: 'w2_mon_a2', code: 'A2', folder: 'Leverage_Incline_Chest_Press', sets: 4, reps: '8–10', swaps: ['Incline_Dumbbell_Press', 'Smith_Machine_Incline_Bench_Press'] } ] },
+    { label: 'Row / single leg', exercises: [
+      { id: 'w2_mon_b1', code: 'B1', folder: 'Seated_Cable_Rows', sets: 4, reps: '8–10', swaps: ['Dumbbell_Incline_Row', 'One-Arm_Dumbbell_Row'] },
+      { id: 'w2_mon_b2', code: 'B2', folder: 'Split_Squat_with_Dumbbells', sets: 3, reps: '10/side', swaps: ['Dumbbell_Step_Ups', 'Dumbbell_Lunges'] } ] },
+    { label: 'Chest fly / core', exercises: [
+      { id: 'w2_mon_c1', code: 'C1', folder: 'Butterfly', sets: 3, reps: '12–15', swaps: ['Cable_Crossover', 'Incline_Dumbbell_Flyes'] },
+      { id: 'w2_mon_c2', code: 'C2', folder: 'Hanging_Knee_Raise', sets: 3, reps: '10–12', swaps: ['Dead_Bug', 'Ab_Roller'] } ] }
+  ]),
+  WED2: lift('WED2', 2, 'Lift B2', 'Glutes, lats, posture', [
+    { label: 'Glutes / press', exercises: [
+      { id: 'w2_wed_a1', code: 'A1', folder: 'Single_Leg_Glute_Bridge', sets: 3, reps: '10/side', swaps: ['Barbell_Hip_Thrust', 'Barbell_Glute_Bridge'] },
+      { id: 'w2_wed_a2', code: 'A2', folder: 'Machine_Bench_Press', sets: 4, reps: '8–10', swaps: ['Dumbbell_Bench_Press', 'Pushups'] } ] },
+    { label: 'Pulldown / squat', exercises: [
+      { id: 'w2_wed_b1', code: 'B1', folder: 'Close-Grip_Front_Lat_Pulldown', sets: 4, reps: '8–10', swaps: ['Wide-Grip_Lat_Pulldown', 'Pullups'] },
+      { id: 'w2_wed_b2', code: 'B2', folder: 'Goblet_Squat', sets: 3, reps: '10–12', swaps: ['Leg_Press', 'Dumbbell_Step_Ups'] } ] },
+    { label: 'Posture / triceps', exercises: [
+      { id: 'w2_wed_c1', code: 'C1', folder: 'Face_Pull', sets: 3, reps: '12–15', swaps: ['Reverse_Machine_Flyes', 'Band_Pull_Apart'] },
+      { id: 'w2_wed_c2', code: 'C2', folder: 'Triceps_Pushdown_-_Rope_Attachment', sets: 3, reps: '12–15', swaps: ['Cable_Rope_Overhead_Triceps_Extension'] } ] }
+  ]),
+  FRI2: lift('FRI2', 2, 'Lift C2', 'Single leg, back, glutes', [
+    { label: 'Single leg / incline press', exercises: [
+      { id: 'w2_fri_a1', code: 'A1', folder: 'Dumbbell_Step_Ups', sets: 3, reps: '10/side', swaps: ['Dumbbell_Lunges', 'Split_Squat_with_Dumbbells'] },
+      { id: 'w2_fri_a2', code: 'A2', folder: 'Incline_Dumbbell_Press', name: 'Neutral-grip incline dumbbell press', sets: 4, reps: '8–10', swaps: ['Incline_Barbell_Press', 'Machine_Bench_Press'] } ] },
+    { label: 'Row / glutes', exercises: [
+      { id: 'w2_fri_b1', code: 'B1', folder: 'Inverted_Row', sets: 4, reps: '8–10', swaps: ['Dumbbell_Incline_Row', 'Seated_Cable_Rows'] },
+      { id: 'w2_fri_b2', code: 'B2', folder: 'Barbell_Hip_Thrust', sets: 3, reps: '10–12', swaps: ['Barbell_Glute_Bridge', 'Seated_Leg_Curl'] } ] },
+    { label: 'Upper chest / core', exercises: [
+      { id: 'w2_fri_c1', code: 'C1', folder: 'Low_Cable_Crossover', sets: 3, reps: '12–15', swaps: ['Cable_Crossover', 'Incline_Dumbbell_Flyes'] },
+      { id: 'w2_fri_c2', code: 'C2', folder: 'Side_Bridge', sets: 3, reps: '30s/side', swaps: ['Plank', 'Dead_Bug'] } ] }
+  ]),
   ANY: { key: 'ANY', label: 'Class', short: 'Class', focus: 'Log any class or extra session', type: 'class', classes: Object.keys(CLASSES) }
 };
 // The keys are only ids, kept from the old weekday version so saved history still matches:
-// MON = Lift A, WED = Lift B, FRI = Lift C, ANY = class. Any of them can be done on any day.
-const LIFTS = ['MON', 'WED', 'FRI'];
+// MON = Lift A, WED = Lift B, FRI = Lift C, the same with 2 = week 2, ANY = class. Any of them can be done on any day.
+const LIFTS = ['MON', 'WED', 'FRI', 'MON2', 'WED2', 'FRI2'];
 const DAYS = [...LIFTS, 'ANY'];
+const weekLifts = (w) => LIFTS.filter((k) => PROGRAM[k].week === w);
+// the v9 program, used only to finish a workout that was already running when v10 arrived
+const V9 = Object.fromEntries(Object.entries({
+  MON: [['Push / pull', ['Incline_Dumbbell_Press', '8–10'], ['Dumbbell_Incline_Row', '8–10']], ['Chest fly / posture', ['Cable_Crossover', '12–15'], ['Face_Pull', '12–15']], ['Glutes / anti-arch core', ['Barbell_Hip_Thrust', '10–12'], ['Dead_Bug', '10–12']]],
+  WED: [['Push / vertical pull', ['Dumbbell_Bench_Press', '8–10'], ['Wide-Grip_Lat_Pulldown', '8–10']], ['Upper chest / row', ['Low_Cable_Crossover', '12'], ['Seated_Cable_Rows', '12']], ['Rear delts / triceps', ['Reverse_Machine_Flyes', '12–15'], ['Cable_Rope_Overhead_Triceps_Extension', '12–15']]],
+  FRI: [['Incline / single-arm row', ['Leverage_Incline_Chest_Press', '8–10'], ['One-Arm_Dumbbell_Row', '8–10']], ['Finisher / posture', ['Dips_-_Chest_Version', '10–12'], ['Face_Pull', '12–15']], ['Upright legs / core', ['Split_Squat_with_Dumbbells', '10/side'], ['Plank', '45s']]]
+}).map(([k, gs]) => [k, gs.map(([label, ...xs], g) => ({ label, exercises: xs.map(([folder, reps], j) => ({ id: `${k.toLowerCase()}_${'abc'[g]}${j + 1}`, code: `${'ABC'[g]}${j + 1}`, folder, reps, swaps: [] })) }))]));
 // every exercise in the app, for the full swap list
 const CATS = [
   ['Chest', ['Incline_Dumbbell_Press', 'Incline_Barbell_Press', 'Leverage_Incline_Chest_Press', 'Smith_Machine_Incline_Bench_Press', 'Dumbbell_Bench_Press', 'Barbell_Bench_Press_-_Medium_Grip', 'Machine_Bench_Press', 'Decline_Dumbbell_Bench_Press', 'Pushups', 'Dips_-_Chest_Version', 'Cable_Crossover', 'Low_Cable_Crossover', 'Butterfly', 'Incline_Dumbbell_Flyes', 'Dumbbell_Flyes']],
   ['Back', ['Dumbbell_Incline_Row', 'One-Arm_Dumbbell_Row', 'Seated_Cable_Rows', 'Inverted_Row', 'Wide-Grip_Lat_Pulldown', 'Close-Grip_Front_Lat_Pulldown', 'Pullups']],
   ['Rear delts and posture', ['Face_Pull', 'Reverse_Machine_Flyes', 'Reverse_Flyes', 'Seated_Bent-Over_Rear_Delt_Raise', 'Band_Pull_Apart', 'External_Rotation_with_Cable']],
   ['Triceps', ['Cable_Rope_Overhead_Triceps_Extension', 'Triceps_Pushdown_-_Rope_Attachment', 'Lying_Dumbbell_Tricep_Extension', 'Dips_-_Triceps_Version']],
-  ['Glutes and legs', ['Barbell_Hip_Thrust', 'Barbell_Glute_Bridge', 'Single_Leg_Glute_Bridge', 'Split_Squat_with_Dumbbells', 'Dumbbell_Lunges', 'Dumbbell_Step_Ups', 'Leg_Press']],
+  ['Glutes and legs', ['Barbell_Hip_Thrust', 'Barbell_Glute_Bridge', 'Single_Leg_Glute_Bridge', 'Split_Squat_with_Dumbbells', 'Dumbbell_Lunges', 'Dumbbell_Step_Ups', 'Goblet_Squat', 'Dumbbell_Squat', 'Leg_Press', 'Seated_Leg_Curl', 'Lying_Leg_Curls', 'Standing_Calf_Raises']],
+  ['Shoulders and biceps', ['Seated_Dumbbell_Press', 'Side_Lateral_Raise', 'Dumbbell_Bicep_Curl', 'Hammer_Curls']],
   ['Core', ['Dead_Bug', 'Hanging_Knee_Raise', 'Ab_Roller', 'Plank', 'Side_Bridge']]
 ];
 const TIMED = new Set(['Plank', 'Side_Bridge']);
 const PER_SIDE = new Set(['Split_Squat_with_Dumbbells', 'Dumbbell_Lunges', 'Dumbbell_Step_Ups', 'Single_Leg_Glute_Bridge']);
 const LETTERS = 'ABCDEF';
+// target for an exercise added by hand
+const HIGH_REP = new Set([...CATS[2][1], ...CATS[3][1], 'Cable_Crossover', 'Low_Cable_Crossover', 'Butterfly', 'Incline_Dumbbell_Flyes', 'Dumbbell_Flyes', 'Side_Lateral_Raise', 'Standing_Calf_Raises']);
+const timedReps = (f) => (f === 'Side_Bridge' ? '30s/side' : '45s');
+const addReps = (f) => (TIMED.has(f) ? timedReps(f) : PER_SIDE.has(f) ? '10/side' : HIGH_REP.has(f) ? '12–15' : '10–12');
+const isTimed = (r) => /\ds\b/.test(r);
 /* COLOUR SYSTEM — the spectrum means ORDER: pink is first, yellow is last.
    Lifts A→C, exercises A1→C2, time through a session, effort 1→10.
    Orange accent (also the middle stop) stays the "act now" signal: Start, rest, overtime. */
@@ -716,7 +792,7 @@ function spec(t) {
   const a = rgbOf(SPEC[i]), b = rgbOf(SPEC[i + 1]);
   return '#' + a.map((v, j) => Math.round(v + (b[j] - v) * f).toString(16).padStart(2, '0')).join('');
 }
-const DAYC = { MON: SPEC[0], WED: SPEC[2], FRI: SPEC[4] }; // classes fall back to white
+const DAYC = { MON: SPEC[0], WED: SPEC[2], FRI: SPEC[4], MON2: SPEC[0], WED2: SPEC[2], FRI2: SPEC[4] }; // classes fall back to white
 const dayC = (k) => DAYC[k] || '#EDEAE2';
 function exColor(day, ex) { const xs = dayExs(day), i = xs.indexOf(ex); return spec(xs.length > 1 ? i / (xs.length - 1) : 0); }
 const fx = new Set(); // one-shot animation cues consumed by the next render
@@ -727,7 +803,7 @@ const CHK = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 
    STATE
    ===================================================================== */
 const DEFAULTS = () => ({
-  v: 4,
+  v: 4, prog: 2, activeWeek: 1, extras: {},
   settings: { target: 45, restSec: 50, restMode: 'set', sound: true, goal: 3 },
   gmode: {}, setCount: {},
   viewDay: null, viewDate: null,
@@ -751,7 +827,7 @@ function load() {
       return Object.assign(base, s, {
         settings: Object.assign(base.settings, s.settings || {}),
         warmup: Object.assign(base.warmup, s.warmup || {}),
-        cls: Object.assign(base.cls, s.cls || {})
+        cls: Object.assign(base.cls, s.cls || {}), prog: s.prog || 1
       });
     }
     const old = localStorage.getItem(OLD_STORE);
@@ -761,7 +837,7 @@ function load() {
 }
 function migrate(o, s) {
   try {
-    s.swaps = o.swaps || {};
+    s.swaps = o.swaps || {}; s.prog = 1;
     Object.entries(o.lastLogged || {}).forEach(([f, v]) => {
       const w = parseFloat(v.w), r = parseInt(v.r, 10);
       s.lastLogged[f] = { ts: null, sets: [{ w: isNaN(w) ? '' : w, r: isNaN(r) ? '' : r }] };
@@ -780,6 +856,17 @@ function migrate(o, s) {
     });
   } catch (e) {}
   return s;
+}
+// v10 changed what most slots hold: drop swaps, set counts and part-filled sets that belonged to the old exercise.
+// Weights, records and history are stored per exercise, so they all stay.
+function upgradeProgram() {
+  if (state.prog === 2) return;
+  const now2 = Object.fromEntries(LIFTS.flatMap((k) => PROGRAM[k].base.flatMap((g) => g.exercises.map((e) => [e.id, e.folder]))));
+  Object.values(V9).forEach((gs) => gs.forEach((g) => g.exercises.forEach((e) => {
+    if (now2[e.id] !== e.folder) ['swaps', 'todaySwaps', 'setCount'].forEach((m) => { if (state[m]) delete state[m][e.id]; });
+    delete state.plan[e.id]; delete state.open[e.id];
+  })));
+  state.prog = 2;
 }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
 
@@ -815,19 +902,20 @@ const usualOf = (ex) => state.swaps[ex.id] || ex.folder;                       /
 function folderOf(ex) { return (state.todaySwaps || {})[ex.id] || usualOf(ex); } // what it is today
 // the slot's target, adjusted when the swapped-in exercise is timed, counted or per side
 function repsOf(ex) {
-  const f = folderOf(ex), timed = /s$/.test(ex.reps);
+  const f = folderOf(ex), side = PER_SIDE.has(f);
   if (f === ex.folder) return ex.reps;
-  if (TIMED.has(f)) return timed ? ex.reps : '45s';
-  if (timed) return '10–12';
-  return /side/.test(ex.reps) && !PER_SIDE.has(f) ? ex.reps.replace('/side', '') : ex.reps;
+  if (TIMED.has(f)) return timedReps(f);
+  if (isTimed(ex.reps)) return side ? '10/side' : '10–12';
+  return side ? (/side/.test(ex.reps) ? ex.reps : '10/side') : ex.reps.replace('/side', '');
 }
+const nameOf = (ex) => (ex.name && folderOf(ex) === ex.folder ? ex.name : meta(folderOf(ex)).name);
 function findEx(id) { for (const k of DAYS) { const d = PROGRAM[k]; if (!d.groups) continue; for (const g of d.groups) for (const ex of g.exercises) if (ex.id === id) return ex; } return null; }
 function groupOf(day, ex) { return day.groups.findIndex((g) => g.exercises.includes(ex)); }
 function dayExs(day) { return day.groups ? day.groups.flatMap((g) => g.exercises) : []; }
 function parseRx(reps) {
   const m = /(\d+)(?:\s*[–-]\s*(\d+))?/.exec(reps) || [0, 10];
   const lo = +m[1], hi = m[2] ? +m[2] : lo;
-  return { lo, hi, unit: /s$/.test(reps) ? 's' : 'reps', side: /side/.test(reps) };
+  return { lo, hi, unit: isTimed(reps) ? 's' : 'reps', side: /side/.test(reps) };
 }
 function wLabel(f, w) { if (w === '' || w == null) return null; if (isBW(f) && num(w) === 0) return 'BW'; return fmtW(w); }
 
@@ -852,9 +940,9 @@ function freshSets(ex) {
     return { w, r, done: false };
   });
 }
-// every exercise starts at 3 sets; + under the last set adds one (remembered per exercise)
+// each exercise starts at its program sets (3 when added by hand); + under the last set adds one (remembered per exercise)
 const DEFAULT_SETS = 3;
-const nSets = (ex) => (state.setCount || {})[ex.id] || DEFAULT_SETS;
+const nSets = (ex) => (state.setCount || {})[ex.id] || ex.sets || DEFAULT_SETS;
 function getSets(ex) {
   let s = state.plan[ex.id];
   const n = nSets(ex);
@@ -869,7 +957,7 @@ function countSets(day) {
   return { done, total };
 }
 // Each superset block can run as a superset (alternate A1, A2, A1…) or single (all A1 sets, then A2).
-const groupStraight = (day, gi) => (state.gmode || {})[`${day.key}:${gi}`] === 'straight';
+const groupStraight = (day, gi) => !!(day.groups[gi] || {}).extra || (state.gmode || {})[`${day.key}:${gi}`] === 'straight';
 const IC_SINGLE = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg>';
 const IC_SUPER = '<svg viewBox="0 0 16 16" width="18" height="16" aria-hidden="true"><circle cx="5.4" cy="8" r="4.1" fill="currentColor"/><circle cx="10.6" cy="8" r="4.1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 function sequence(day) {
@@ -928,7 +1016,7 @@ function streakWeeks() {
 }
 function ago(ts) { const d = Math.floor((dayStart(now()) - dayStart(ts)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; }
 function backupDue() { return state.history.length >= 3 && (!state.lastExport || now() - state.lastExport > 7 * 86400000); }
-// the lift after the last one logged: A → B → C → A, whatever the weekday
+// the lift after the last one logged: A → B → C → A2 → B2 → C2 → A, whatever the weekday
 function nextLift() {
   const last = state.history.filter((h) => LIFTS.includes(h.day)).reduce((a, h) => (!a || h.ts > a.ts ? h : a), null);
   return last ? LIFTS[(LIFTS.indexOf(last.day) + 1) % LIFTS.length] : LIFTS[0];
@@ -937,14 +1025,22 @@ function nextLift() {
 function clearToday(ids) {
   const t = state.todaySwaps || (state.todaySwaps = {});
   (ids || Object.keys(t)).forEach((id) => { if (t[id]) { delete t[id]; delete state.plan[id]; } });
+  Object.keys(state.extras || {}).forEach((k) => { state.extras[k].filter((e) => e.today && (!ids || ids.includes(e.id))).forEach((e) => dropExtra(k, e.id)); });
 }
+function dropExtra(k, id) {
+  state.extras[k] = state.extras[k].filter((e) => e.id !== id); if (!state.extras[k].length) delete state.extras[k];
+  delete state.plan[id]; delete state.open[id]; if (state.setCount) delete state.setCount[id];
+  if (state.session && state.session.focus === id) state.session.focus = null;
+}
+function showDay(k) { state.viewDay = k; if (PROGRAM[k].week) state.activeWeek = PROGRAM[k].week; }
 // new day: line up the next lift and drop yesterday's one-off swaps. Never during a session.
 function rollDay(force) {
+  if (!state.session) upgradeProgram();
   const t = new Date().toDateString(), fresh = state.viewDate !== t;
   if (state.session || !(fresh || force)) return false;
   if (fresh) clearToday();
   if (state.warmup.date !== t) state.warmup = { endsAt: null, done: {}, date: t };
-  state.viewDay = nextLift(); state.viewDate = t; save();
+  showDay(nextLift()); state.viewDate = t; save();
   return true;
 }
 
@@ -1184,7 +1280,8 @@ function collapseOut(el, done) {
 
 function daysHtml() {
   const done = doneThisWeek(), next = nextLift();
-  return `<div class="days">${DAYS.map((k) => {
+  return `<div class="wks"><span class="lb">Program week</span><div class="seg2" role="group" aria-label="Program week">${[1, 2].map((w) => `<button data-act="week" data-v="${w}" class="${w === state.activeWeek ? 'sel' : ''}" aria-pressed="${w === state.activeWeek}" aria-label="Week ${w}${PROGRAM[next].week === w ? ', next lift is here' : ''}">W${w}${PROGRAM[next].week === w ? '<i class="d a"></i>' : ''}</button>`).join('')}</div></div>
+  <div class="days">${[...weekLifts(state.activeWeek), 'ANY'].map((k) => {
     const d = PROGRAM[k], sel = state.viewDay === k, last = lastOf(k);
     const n = last ? Math.round((dayStart(now()) - dayStart(last.ts)) / 86400000) : null;
     const when = k === next ? 'Next' : n == null ? '–' : n <= 0 ? 'Today' : n + 'd ago';
@@ -1233,7 +1330,7 @@ function instHtml(day) {
       <div class="hero-meta"><div class="lb"><span id="pace-k">Pace</span><b id="pace">—</b></div><div class="lb">Next<b>${esc(nextLabel(day))}</b></div></div>
       <span class="big" id="clk">${clock(T)}</span>
     </div>
-    <div class="setdots">${setDotsHtml(day)}<span class="n">${done}/${total}</span></div>
+    <div class="setdots"><span class="sd ${total > 26 ? 'many' : ''}">${setDotsHtml(day)}</span><span class="n">${done}/${total}</span></div>
     <div class="cellrow">
       <div class="cell"><button class="rb ink" data-act="pause">${s.pausedAt ? 'Resume' : 'Pause'}</button><div class="cap">Elapsed<b id="el">00:00</b></div></div>
       ${knobHtml('rest')}
@@ -1263,13 +1360,14 @@ function progHtml(day) {
   ${day.groups.map((g, gi) => {
     const R = Math.max(...g.exercises.map((e) => nSets(e)));
     const gDone = g.exercises.every((ex) => getSets(ex).every((x) => x.done));
-    return `<section class="grp"><div class="grp-h"><b>${g.exercises.map((e) => `<i class="d c" style="--c:${exColor(day, e)}"></i>`).join('')}${LETTERS[gi]}<span>${esc(g.label)}</span></b>${gDone ? '<span class="r">Done</span>' : ''}
+    return `<section class="grp"><div class="grp-h"><b>${g.exercises.map((e) => `<i class="d c" style="--c:${exColor(day, e)}"></i>`).join('')}${LETTERS[gi]}<span>${esc(g.label)}</span></b>${gDone ? '<span class="r">Done</span>' : ''}${g.extra ? '' : `
       <span class="gsw ${groupStraight(day, gi) ? 'l' : 'r'} ${fx.has('gsw:' + gi) ? 'mv' : ''}" role="group" aria-label="Block ${LETTERS[gi]} order"><i class="gsw-i"></i>
         <button data-act="gmode" data-g="${gi}" data-v="straight" class="${groupStraight(day, gi) ? 'sel' : ''}" aria-pressed="${groupStraight(day, gi)}" aria-label="Single: all sets of one exercise, then the next">${IC_SINGLE}</button>
         <button data-act="gmode" data-g="${gi}" data-v="superset" class="${groupStraight(day, gi) ? '' : 'sel'}" aria-pressed="${!groupStraight(day, gi)}" aria-label="Superset: alternate the two exercises">${IC_SUPER}</button>
-      </span></div>
+      </span>`}</div>
       <div class="grp-b">${g.exercises.map((ex) => exHtml(day, ex, act, gi)).join('')}</div></section>`;
-  }).join('')}`;
+  }).join('')}
+  <button class="fb line wide add-ex" data-act="add-ex">+ Add exercise</button>`;
   fx.clear();
   return out;
 }
@@ -1289,7 +1387,7 @@ function exHtml(day, ex, act, gi) {
   let sub = `${eq.label} · ${sets.length} × ${repsOf(ex)}`;
   if (allDone) sub = `${kg(wLabel(f, sets[0].w))} × ${sets.map((s) => s.r).join(' · ')}`;
   else if (lastW) sub += ` · last ${kg(lastW)}`;
-  if ((state.todaySwaps || {})[ex.id]) sub += ' · today only';
+  if ((state.todaySwaps || {})[ex.id] || ex.today) sub += ' · today only';
   const code = (isAct ? `<i class="d c"></i>${ex.code}<em>Now</em>` : allDone ? `<i class="d s"></i>${ex.code}<em style="color:var(--muted)">Done</em>` : ex.code)
     + (sess && doneN && !allDone ? `<span class="ex-prog">${doneN}/${sets.length}</span>` : '');
 
@@ -1320,7 +1418,7 @@ function exHtml(day, ex, act, gi) {
         ${sets.length > DEFAULT_SETS && !sets[sets.length - 1].done ? `<button class="rm" data-act="rm-set" data-ex="${ex.id}" aria-label="Remove last set">Remove<i>−</i></button>` : ''}
       </div>
       <div class="ex-actions">
-        <button class="tb" data-act="swap" data-ex="${ex.id}"><i class="d o"></i>Swap</button>
+        ${day.groups[gi].extra ? `<button class="tb" data-act="rm-ex" data-ex="${ex.id}"><i class="d o"></i>Remove</button>` : `<button class="tb" data-act="swap" data-ex="${ex.id}"><i class="d o"></i>Swap</button>`}
         ${sess ? (allDone ? `<button class="fb line" data-act="reopen" data-ex="${ex.id}">Edit sets</button>`
           : `<button class="fb cream" data-act="cex" data-ex="${ex.id}">${CHK}Complete exercise</button>`) : ''}
       </div>
@@ -1330,7 +1428,7 @@ function exHtml(day, ex, act, gi) {
   const bd = fx.has('bars') ? dayExs(day).indexOf(ex) * 70 : 0;
   return `<article class="ex ${isAct ? 'active' : ''} ${allDone ? 'done' : ''} ${open ? 'open' : ''} ${bar ? 'bar' : ''} ${barIn ? 'bar-in' : ''}" id="ex-${ex.id}" style="--c:${exColor(day, ex)};--bd:${bd}ms">
     <button class="ex-head" data-act="ex-head" data-ex="${ex.id}" aria-expanded="${open}">
-      <span><span class="ex-code">${code}</span><span class="ex-name">${esc(m.name)}</span><span class="ex-sub">${esc(sub)}</span></span>
+      <span><span class="ex-code">${code}</span><span class="ex-name">${esc(nameOf(ex))}</span><span class="ex-sub">${esc(sub)}</span></span>
       <span class="ex-tog" aria-hidden="true"></span>
     </button>${body}
   </article>`;
@@ -1378,8 +1476,8 @@ function renderWeek() {
     else if (isToday) rows += `<button class="wk today" data-act="goto-day" data-day="${next.key}">${date}<span><span class="wk-t">Today</span><span class="wk-s acc">Next up: ${esc(next.label)}</span></span><i class="d oc" style="--c:${dayC(next.key)}"></i></button>`;
     else rows += `<div class="wk none">${date}</div>`;
   }
-  const refs = LIFTS.map((k) => { const p = PROGRAM[k];
-    return `<div class="ref"><i class="d c" style="--c:${dayC(k)};margin-right:8px;vertical-align:1px"></i><b>${esc(p.label)}</b> <span class="lb" style="display:inline">${esc(p.focus)}</span><p>${dayExs(p).map((ex) => esc(meta(usualOf(ex)).name)).join(' · ')}</p></div>`; }).join('');
+  const refs = (w) => weekLifts(w).map((k) => { const p = PROGRAM[k];
+    return `<div class="ref"><i class="d c" style="--c:${dayC(k)};margin-right:8px;vertical-align:1px"></i><b>${esc(p.label)}</b> <span class="lb" style="display:inline">${esc(p.focus)}</span><p>${dayExs(p).filter((ex) => !ex.today).map((ex) => esc(ex.name && usualOf(ex) === ex.folder ? ex.name : meta(usualOf(ex)).name)).join(' · ')}</p></div>`; }).join('');
   $('#view').innerHTML = `
   <section class="hero">
     <div class="hero-top"><div class="h1">Week ${isoWeek(new Date())}<span class="m">${fmtD(ws)} – ${fmtD(end)}</span></div><span class="st">Sessions</span></div>
@@ -1389,8 +1487,8 @@ function renderWeek() {
   </section>
   <div class="sec"><h2>This week</h2><span class="r">${left > 0 ? `${left} to go` : 'Goal reached'}</span></div>
   <div class="list">${rows}</div>
-  <div class="sec"><h2>Program</h2><span class="r">A → B → C, any day</span></div>
-  <div class="list">${refs}</div>`;
+  ${[1, 2].map((w) => `<div class="sec"><h2>Program W${w}</h2><span class="r">${w === 1 ? 'A → B → C, then W2' : 'A2 → B2 → C2, then W1'}</span></div>
+  <div class="list">${refs(w)}</div>`).join('')}`;
 }
 
 /* =====================================================================
@@ -1453,7 +1551,7 @@ function renderLog() {
   <div class="chart">${durChart}</div>
   <div class="sec"><h2>Weekly volume</h2><span class="r">8 weeks</span></div>
   <div class="chart">${volChart}</div>
-  <div class="sec"><h2>Last 28 days</h2><span class="r">${DAYS.map((k) => `<i class="d c" style="--c:${dayC(k)};margin-left:9px"></i> ${k === 'ANY' ? 'Class' : PROGRAM[k].label.slice(-1)}`).join('')}</span></div>
+  <div class="sec"><h2>Last 28 days</h2><span class="r">${[...weekLifts(1), 'ANY'].map((k) => `<i class="d c" style="--c:${dayC(k)};margin-left:9px"></i> ${k === 'ANY' ? 'Class' : PROGRAM[k].label.slice(-1)}`).join('')}</span></div>
   <div class="cal">${cal}</div>
   <div class="sec"><h2>Records</h2><span class="r">Best estimated 1RM</span></div>
   ${recs.length ? `<div class="recs">${recs.map(([f, r]) => `
@@ -1515,7 +1613,7 @@ function openPicker(exId, i, start) {
   pk = { exId, i, start };
   const later = sets.slice(i + 1).filter((s) => !s.done).length;
   openSheet(`
-    <div class="sheet-h"><div class="h1">${esc(m.name)}<span class="m">${ex.code} · set ${i + 1} of ${nSets(ex)}</span></div><button class="tb" data-act="close">Close</button></div>
+    <div class="sheet-h"><div class="h1">${esc(nameOf(ex))}<span class="m">${ex.code} · set ${i + 1} of ${nSets(ex)}</span></div><button class="tb" data-act="close">Close</button></div>
     <div class="pk-top"><div class="lb">${esc(eq.label)}<b>${esc(eq.unit)}</b><span style="display:block;margin-top:8px">${later ? `Fills the next ${later} set${later > 1 ? 's' : ''}` : 'Last set'}</span></div>
       <span class="big">${wLabel(f, cur) || '<span style="color:var(--dim)">–</span>'}</span></div>
     <div class="pk-grid">${list.slice(start, start + N).map((v, idx) => {
@@ -1543,10 +1641,25 @@ const swapOpts = (ex) => [usualOf(ex), ex.folder, folderOf(ex), ...(ex.swaps || 
 function openSwap(exId) {
   const ex = findEx(exId); if (!ex) return;
   swapMode = 'today';
-  openSheet(`<div class="sheet-h"><div class="h1">Swap ${ex.code}<span class="m">${esc(meta(folderOf(ex)).name)}</span></div><button class="tb" data-act="close">Close</button></div>
+  openSheet(`<div class="sheet-h"><div class="h1">Swap ${ex.code}<span class="m">${esc(nameOf(ex))}</span></div><button class="tb" data-act="close">Close</button></div>
     <div class="seg2" id="swap-mode" role="group" aria-label="How long to swap for">${[['today', 'Just today'], ['always', 'Always']].map(([v, l]) => `<button data-act="swap-mode" data-v="${v}" class="${v === swapMode ? 'sel' : ''}" aria-pressed="${v === swapMode}">${l}</button>`).join('')}</div>
     <div class="swap-l">${swapOpts(ex).map((f) => swapRow(ex, f)).join('')}</div>
     <div id="swap-more"><button class="fb line wide" data-act="swap-more" data-ex="${exId}">More exercises</button></div>`);
+}
+
+let addCat = '';
+function addRows() {
+  return CATS.filter(([n]) => !addCat || n === addCat).map(([n, fs]) => `<div class="swap-cat">${n}</div>${fs.map((f) => `<button class="swap" data-act="do-add" data-f="${esc(f)}">
+      <span class="im"><img crossorigin="anonymous" src="${imgUrl(f, 0)}" alt="" loading="lazy" onerror="this.style.display='none'" /></span>
+      <span><span class="t">${esc(meta(f).name)}</span><span class="s">3 × ${addReps(f)} · ${esc(equip(f).label)}</span></span><i class="d o"></i></button>`).join('')}`).join('');
+}
+function openAdd() {
+  swapMode = 'today'; addCat = ''; const day = sessionDay();
+  openSheet(`<div class="sheet-h"><div class="h1">Add exercise<span class="m">${esc(day.label)}, 3 sets</span></div><button class="tb" data-act="close">Close</button></div>
+    <div class="seg2" id="swap-mode" role="group" aria-label="How long to add it for">${[['today', 'Just today'], ['always', `Every ${day.label}`]].map(([v, l]) => `<button data-act="swap-mode" data-v="${v}" class="${v === swapMode ? 'sel' : ''}" aria-pressed="${v === swapMode}">${esc(l)}</button>`).join('')}</div>
+    <div class="chips" id="add-cats" role="group" aria-label="Muscle group">${['', ...CATS.map(([n]) => n)].map((n) => `<button data-act="add-cat" data-v="${n}" class="${n ? '' : 'sel'}" aria-pressed="${!n}">${n || 'All'}</button>`).join('')}</div>
+    <div id="add-list">${addRows()}</div>`);
+  $('#sheet').scrollTop = 0;
 }
 
 /* =====================================================================
@@ -1565,7 +1678,7 @@ function startRest(label) {
   const s = state.session; if (!s) return;
   const a = activeStep(PROGRAM[s.day]);
   s.rest = { endsAt: now() + state.settings.restSec * 1000, total: state.settings.restSec, label: label || 'Rest',
-    next: a ? { code: a.ex.code, name: meta(folderOf(a.ex)).name, set: a.idx + 1 } : null };
+    next: a ? { code: a.ex.code, name: nameOf(a.ex), set: a.idx + 1 } : null };
   lastBeep = null;
 }
 function stopRest() { if (state.session) state.session.rest = null; }
@@ -1577,7 +1690,7 @@ function afterLog(day, prevGi, prevEx) {
     const single = groupStraight(day, prevGi);
     const label = nxt.gi !== prevGi ? 'Changeover' : (single && prevEx && nxt.ex.id !== prevEx.id) ? 'Next exercise' : 'Rest';
     if (single || state.settings.restMode === 'set' || newRound) startRest(label);
-    else { stopRest(); toast(`Go · ${nxt.ex.code} ${meta(folderOf(nxt.ex)).name}`); }
+    else { stopRest(); toast(`Go · ${nxt.ex.code} ${nameOf(nxt.ex)}`); }
   } else { stopRest(); beep(990, 0.2); buzz([60, 60, 60]); toast('All sets done · finish when ready'); }
 }
 function scrollToActive() {
@@ -1860,8 +1973,14 @@ const ACT = {
   close() { closeSheet(); },
   ask(t) { const r = askResolve; askResolve = null; closeSheet(); if (r) r(t.dataset.v); },
   tab(t) { if (tab === t.dataset.tab) return; tab = t.dataset.tab; fx.add('bars'); render(); viewIn(); window.scrollTo({ top: 0 }); },
-  day(t) { if (state.session || state.viewDay === t.dataset.day) return; state.viewDay = t.dataset.day; fx.add('bars'); save(); renderSession(); viewIn(); },
-  'goto-day'(t) { if (!state.session) { state.viewDay = t.dataset.day; save(); } tab = 'session'; render(); window.scrollTo({ top: 0 }); },
+  day(t) { if (state.session || state.viewDay === t.dataset.day) return; showDay(t.dataset.day); fx.add('bars'); save(); renderSession(); viewIn(); },
+  week(t) {
+    const w = +t.dataset.v; if (state.session || state.activeWeek === w) return;
+    const i = weekLifts(state.activeWeek).indexOf(state.viewDay); state.activeWeek = w;
+    if (i >= 0) state.viewDay = weekLifts(w)[i];
+    fx.add('bars'); save(); renderSession(); viewIn();
+  },
+  'goto-day'(t) { if (!state.session) { showDay(t.dataset.day); save(); } tab = 'session'; render(); window.scrollTo({ top: 0 }); },
   start() { startSession(); },
   pause() {
     const s = state.session; if (!s) return;
@@ -1958,6 +2077,24 @@ const ACT = {
     fx.add('w:' + pk.exId); fxW = pk.i; applyWeight(findEx(pk.exId), pk.i, Math.round(v * 100) / 100); closeSheet(); renderProg(); buzz([10, 60, 10]);
   },
   swap(t) { openSwap(t.dataset.ex); },
+  'add-ex'() { openAdd(); },
+  'add-cat'(t) { addCat = t.dataset.v; $$('#add-cats button').forEach((b) => { const on = b.dataset.v === addCat; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); $('#add-list').innerHTML = addRows(); },
+  'do-add'(t) {
+    const f = t.dataset.f, day = sessionDay(), today = swapMode === 'today', id = 'x_' + uid();
+    if (!state.extras) state.extras = {};
+    (state.extras[day.key] = state.extras[day.key] || []).push({ id, folder: f, sets: 3, reps: addReps(f), today });
+    state.open[id] = true; fx.add('act'); beep(1200, 0.03, 0.04); buzz([8, 50, 14]);
+    save(); closeSheet(); renderSession(); tick();
+    requestAnimationFrame(() => { const el = $(`#ex-${id}`); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 58, behavior: 'smooth' }); });
+  },
+  async 'rm-ex'(t) {
+    const day = sessionDay(), ex = findEx(t.dataset.ex); if (!ex) return;
+    if (getSets(ex).some((x) => x.done) && !(await ask('Remove exercise?', 'Sets already logged for it will be cleared.', 'Remove'))) return;
+    dropExtra(day.key, ex.id);
+    const s = state.session, a = s && s.rest && activeStep(day);
+    if (s && s.rest) { if (a) s.rest.next = { code: a.ex.code, name: nameOf(a.ex), set: a.idx + 1 }; else stopRest(); }
+    save(); renderSession(); syncRest(); tick(); toast(`Removed · ${nameOf(ex)}`);
+  },
   'swap-mode'(t) { swapMode = t.dataset.v; $$('#swap-mode button').forEach((b) => { const on = b === t; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); },
   'swap-more'(t) {
     const ex = findEx(t.dataset.ex), have = new Set(swapOpts(ex));
@@ -1978,7 +2115,7 @@ const ACT = {
     else if (f !== usualOf(ex)) state.todaySwaps[ex.id] = f;
     if (f !== was) state.plan[ex.id] = freshSets(ex);
     const s = state.session, a = s && s.rest && activeStep(sessionDay());
-    if (a) s.rest.next = { code: a.ex.code, name: meta(folderOf(a.ex)).name, set: a.idx + 1 };
+    if (a) s.rest.next = { code: a.ex.code, name: nameOf(a.ex), set: a.idx + 1 };
     save(); closeSheet(); renderSession(); syncRest(); tick();
     toast(`${mode === 'always' ? 'From now on' : state.todaySwaps[ex.id] ? 'Just today' : 'Back to usual'} · ${meta(f).name}`);
   },
@@ -2066,7 +2203,7 @@ $('#imp').addEventListener('change', (e) => {
       if (!obj || !Array.isArray(obj.history)) throw new Error('bad');
       if (!(await ask('Import backup?', `Replaces this device's data with ${obj.history.length} sessions from the file.`, 'Import'))) return;
       const base = DEFAULTS();
-      state = Object.assign(base, obj, { settings: Object.assign(base.settings, obj.settings || {}), warmup: Object.assign(base.warmup, obj.warmup || {}), cls: Object.assign(base.cls, obj.cls || {}) });
+      state = Object.assign(base, obj, { settings: Object.assign(base.settings, obj.settings || {}), warmup: Object.assign(base.warmup, obj.warmup || {}), cls: Object.assign(base.cls, obj.cls || {}), prog: obj.prog || 1 });
       rollDay(true); save(); render(); toast('Backup imported');
     } catch (err) { toast('Not a valid backup file'); }
     e.target.value = '';
