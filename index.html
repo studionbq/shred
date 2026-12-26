@@ -168,12 +168,13 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 18px 20px}
 .hero-meta{display:grid;gap:12px;min-width:104px;flex:1 1 auto}
 .hero-bot>.big{flex:none}
-.big.ot{font-size:clamp(60px,19vw,84px)}
+.big.ot{font-size:clamp(44px,calc(36vw - 67px),84px)}
+.big.ot.long{font-size:clamp(36px,calc(23vw - 33px),70px)}
 .big-btn{display:block}
-.setdots{display:flex;align-items:center;gap:5px;padding:15px 18px;border-top:1px solid var(--line)}
+.setdots{display:flex;align-items:center;gap:clamp(3px,calc(3vw - 6.6px),5px);padding:15px 18px;border-top:1px solid var(--line)}
 .setdots .gap{width:7px}
 .setdots .n{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
-.setdots .d{width:10px;height:10px}
+.setdots .d{width:clamp(7px,2.55vw,10px);height:clamp(7px,2.55vw,10px)}
 
 /* days */
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
@@ -359,7 +360,12 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .rec .n{font-size:42px;font-weight:300;letter-spacing:-.055em;line-height:.8;text-align:right;margin-top:14px}
 .rec .n small{font-size:15px;color:var(--muted);letter-spacing:-.01em;margin-left:2px}
 .rec .s{font-size:12px;color:var(--muted);margin-top:8px;text-align:right}
-.hist{display:grid;grid-template-columns:1fr auto 32px;gap:12px;align-items:center;padding:14px 18px;background:var(--block)}
+.hist{display:grid;grid-template-columns:1fr 44px;align-items:stretch;padding-right:8px;background:var(--block)}
+.hist-b{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 6px 14px 18px;transition:background .2s}
+.hist-b:active,button.wk-e:active{opacity:.7}
+.hist .x{width:44px;height:auto;min-height:44px}
+.wk-e{display:block;width:100%}
+.wk-e + .wk-e{margin-top:10px}
 .hist .a{font-size:15px;font-weight:700;letter-spacing:-.015em}
 .hist .b{font-size:12.5px;color:var(--muted);margin-top:2px}
 .hist .m{font-size:15px;font-weight:500;text-align:right}
@@ -448,6 +454,51 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
 .toast{position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);z-index:80;display:none;align-items:center;gap:9px;padding:12px 16px;background:var(--text);color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{display:flex;animation:toastIn .8s var(--out-l)}
 
+/* =====================================================================
+   REVIEW — full screen after End, and when a log entry is opened
+   ===================================================================== */
+.fin{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.fin.open{display:block;animation:finIn .7s var(--out-l) both}
+.fin.closing{animation:finOut .32s var(--in) both;pointer-events:none}
+@keyframes finIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes finOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(40px)}}
+.fin-in{max-width:480px;min-height:100%;margin:0 auto;padding:var(--safe-t) 14px 0;display:flex;flex-direction:column}
+.fin-in > *{animation:rise 1.05s var(--out-l) backwards}
+.fin-in > :nth-child(2){animation-delay:.07s}
+.fin-in > :nth-child(3){animation-delay:.14s}
+.fin-in > :nth-child(n+4){animation-delay:.2s}
+.fin-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 4px 0}
+.fin-h .tb{padding:4px 0 14px;white-space:nowrap}
+.fin-vis{flex:1 0 auto;display:grid;place-items:center;padding:26px 0}
+.fin-vis .hero-svg{width:min(264px,34vh);height:auto}
+.fin-t{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 4px 20px}
+.fin-t .big{font-size:clamp(50px,calc(30vw - 36px),96px)}
+.fin-last{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;margin-bottom:1px;background:var(--field);font-size:14px;color:var(--text-2)}
+.fin-last b{color:var(--accent);font-weight:600;white-space:nowrap}
+.fin .tiles{grid-template-columns:repeat(3,1fr);margin:0}
+.fin .tile{min-height:98px}
+.fin .tile .n{font-size:34px}
+.fin .sum-list{margin:14px 4px 0}
+.fin-x{align-self:center;margin-top:6px}
+.fin-b{position:sticky;bottom:0;margin:auto -14px 0;padding:14px 14px calc(14px + var(--safe-b));background:var(--bg);z-index:2}
+.fin-b .fb{min-height:60px;font-size:15px}
+/* the dial: a big flat knob in a ring of 60 dots, one per minute */
+.dial{position:relative;width:min(330px,84vw,46vh);aspect-ratio:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:0}
+.dial:active{cursor:grabbing}
+.dial:focus-visible{box-shadow:0 0 0 1px var(--line-2)}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dial circle.k{fill:var(--knob)}
+.dial circle.p{fill:var(--grey);transition:fill .25s}
+.dial circle.p.f{fill:var(--c)}
+.dial circle.p.w{fill:var(--c);opacity:.32}
+.dial circle.h{fill:var(--accent)}
+.dial-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none}
+.dial-v .big{font-size:min(104px,26vw,14vh)}
+.dial-v .lb{height:14px}
+.dial-row{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:14px;padding:0 4px 26px}
+.dial-row .rb{width:64px;height:64px;font-size:22px;font-weight:300}
+.dial-row .fb{min-height:64px;padding:0 10px;flex-direction:column;gap:0}
+
 /* view entrance — sections rise in, staggered */
 .vin > *{animation:rise 1.05s var(--out-l) backwards}
 .vin > :nth-child(2){animation-delay:.06s}
@@ -510,6 +561,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
   <button data-act="tab" data-tab="log"><i class="d o"></i><span>Log</span></button>
 </div></nav>
 
+<div class="fin" id="fin" role="dialog" aria-modal="true" aria-label="Workout review"></div>
 <div class="scrim" id="scrim" data-act="scrim"><div class="sheet" id="sheet" data-act="noop"></div></div>
 <div class="lightbox" id="lightbox" data-act="close-lb"></div>
 <div class="toast" id="toast"></div>
@@ -521,7 +573,7 @@ body.resting .app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 210px)}
    DATA
    ===================================================================== */
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
-const APP_VERSION = 'v8';
+const APP_VERSION = 'v9';
 const STORE = 'huahin45_v4';
 // two exercises live under different folder names in the photo library
 const IMG_ALIAS = { Incline_Barbell_Press: 'Barbell_Incline_Bench_Press_-_Medium_Grip', Hanging_Knee_Raise: 'Knee_Hip_Raise_On_Parallel_Bars' };
@@ -781,8 +833,8 @@ function wLabel(f, w) { if (w === '' || w == null) return null; if (isBW(f) && n
 
 /* ---------- sets & progression ---------- */
 function nextUp(list, w) { return list.find((v) => v > w + 1e-9); }
-function suggestion(ex) {
-  const f = folderOf(ex), rx = parseRx(repsOf(ex)), last = state.lastLogged[f];
+function suggestion(ex, last = state.lastLogged[folderOf(ex)]) {
+  const f = folderOf(ex), rx = parseRx(repsOf(ex));
   if (!last || !last.sets || last.sets.length < nSets(ex) || rx.unit !== 'reps') return null;
   const w = num(last.sets[0].w);
   if (!(w > 0)) return null;
@@ -1322,7 +1374,7 @@ function renderWeek() {
     const isToday = d.getTime() === today.getTime(), dc = hs.length ? dayC(hs[0].day) : '';
     strip += `<div><i class="d ${hs.length ? 'c' : isToday ? 'm' : 'o'}" style="--c:${dc}"></i>${wd.charAt(0)}</div>`;
     const date = `<span class="wk-d"><b>${wd}</b><span>${d.getDate()}</span></span>`;
-    if (hs.length) rows += `<div class="wk ${isToday ? 'today' : ''}">${date}<span>${hs.map((h) => `<span class="wk-t">${esc(h.label)}</span><span class="wk-s">${esc(detail(h))}</span>`).join('')}</span><i class="d c" style="--c:${dc}"></i></div>`;
+    if (hs.length) rows += `<div class="wk ${isToday ? 'today' : ''}">${date}<span>${hs.map((h) => `<button class="wk-e" data-act="open-hist" data-id="${h.id}"><span class="wk-t">${esc(h.label)}</span><span class="wk-s">${esc(detail(h))}</span></button>`).join('')}</span><i class="d c" style="--c:${dc}"></i></div>`;
     else if (isToday) rows += `<button class="wk today" data-act="goto-day" data-day="${next.key}">${date}<span><span class="wk-t">Today</span><span class="wk-s acc">Next up: ${esc(next.label)}</span></span><i class="d oc" style="--c:${dayC(next.key)}"></i></button>`;
     else rows += `<div class="wk none">${date}</div>`;
   }
@@ -1408,10 +1460,10 @@ function renderLog() {
     <div class="rec"><div class="t">${esc(meta(f).name)}</div><div><div class="n">${fmtW(r.w)}<small>kg</small></div>
     <div class="s">${r.r ? `× ${r.r} · e1RM ${Math.round(r.e1rm)}` : 'weight only'}${r.ts ? ' · ' + esc(new Date(r.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) : ''}</div></div></div>`).join('')}</div>`
     : '<div class="blk empty">Records appear once you finish a session.</div>'}
-  <div class="sec"><h2>History</h2><span class="r">${H.length} entries</span></div>
+  <div class="sec"><h2>History</h2><span class="r">${H.length ? 'Tap to edit' : ''}</span></div>
   ${H.length ? `<div class="list">${H.slice(0, 40).map((h) => `
-    <div class="hist"><div><div class="a"><i class="d c" style="--c:${dayC(h.day)};margin-right:8px;vertical-align:1px"></i>${esc(h.label)}</div><div class="b">${esc(dateLbl(h.ts))}${h.kind === 'lift' && h.total ? ` · ${h.sets}/${h.total} sets` : ''}${h.rpe ? ` · effort ${h.rpe}` : ''}</div></div>
-    <div class="m ${h.dur && h.kind === 'lift' && h.dur > T ? 'acc' : ''}">${h.dur ? clock(h.dur) : '—'}<small>${h.vol ? fmtT(h.vol) : h.kind === 'class' ? 'class' : ''}</small></div>
+    <div class="hist"><button class="hist-b" data-act="open-hist" data-id="${h.id}" aria-label="Open ${esc(h.label)}, ${esc(dateLbl(h.ts))}"><div><div class="a"><i class="d c" style="--c:${dayC(h.day)};margin-right:8px;vertical-align:1px"></i>${esc(h.label)}</div><div class="b">${esc(dateLbl(h.ts))}${h.kind === 'lift' && h.total ? ` · ${h.sets}/${h.total} sets` : ''}${h.rpe ? ` · effort ${h.rpe}` : ''}</div></div>
+    <div class="m ${h.dur && h.kind === 'lift' && h.dur > T ? 'acc' : ''}">${h.dur ? clock(h.dur) : '—'}<small>${h.vol ? fmtT(h.vol) : h.kind === 'class' ? 'class' : ''}</small></div></button>
     <button class="x" data-act="del-hist" data-id="${h.id}" aria-label="Delete entry">×</button></div>`).join('')}</div>`
     : '<div class="blk empty">No sessions yet. Start the clock on any lift.</div>'}
   <div class="sec"><h2>Settings</h2></div>
@@ -1480,22 +1532,6 @@ function applyWeight(ex, i, v) {
   save();
 }
 
-function showSummary(h) {
-  const T = state.settings.target * 60, diff = T - h.dur, day = PROGRAM[h.day];
-  const prog = dayExs(day).map((ex) => { const s = suggestion(ex); return s ? { ex, s } : null; }).filter(Boolean);
-  openSheet(`
-    <div class="sheet-h"><div class="h1">Session logged<span class="m">${esc(h.label)} · ${esc(dateLbl(h.ts))}</span></div></div>
-    <div class="pk-top"><div class="hero-meta"><div class="lb">${diff >= 0 ? 'Under target by' : 'Over target by'}<b class="${diff < 0 ? 'acc' : ''}">${clock(Math.abs(diff))}</b></div><div class="lb">Sets<b>${h.sets} of ${h.total}</b></div></div>
-      <span class="big ${diff < 0 ? 'acc' : ''}">${clock(h.dur)}</span></div>
-    <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:14px">
-      <div class="tile" style="min-height:104px"><div class="lb">Volume</div><div class="n" style="font-size:34px">${fmtT(h.vol)}</div></div>
-      <div class="tile" style="min-height:104px"><div class="lb">PRs</div><div class="n ${h.prs.length ? 'acc' : ''}" style="font-size:34px">${h.prs.length}</div></div>
-      <div class="tile" style="min-height:104px"><div class="lb">Streak</div><div class="n" style="font-size:34px">${streakWeeks()}<small>wk</small></div></div>
-    </div>
-    ${h.prs.length ? `<div class="sum-list">${h.prs.map((p) => `<div><span>${esc(meta(p.f).name)}</span><span>PR ${fmtW(p.w)}kg × ${p.r}</span></div>`).join('')}</div>` : ''}
-    ${prog.length ? `<div class="sum-list"><div><span class="lb">Next time</span><span></span></div>${prog.map((p) => `<div><span>${esc(meta(folderOf(p.ex)).name)}</span><span>↑ ${fmtW(p.s.w)}kg</span></div>`).join('')}</div>` : ''}
-    <button class="fb cream wide" style="margin-top:18px" data-act="close">Done</button>`);
-}
 let swapMode = 'today';
 function swapRow(ex, f) {
   const tag = f === usualOf(ex) ? 'Usual · ' : '';
@@ -1556,45 +1592,150 @@ function discardSession() {
   state.session = null; rollDay(); keepAwake(false); fx.add('bars'); save(); render(); viewIn(); window.scrollTo({ top: 0 });
   toast('Session discarded');
 }
+// what this session adds up to, without saving anything yet
+function tally(day) {
+  let vol = 0; const prs = [], ex = [], last = {}, recs = {}, next = [];
+  dayExs(day).forEach((e) => {
+    const f = folderOf(e), rx = parseRx(repsOf(e));
+    const ds = getSets(e).filter((x) => x.done).map((x) => ({ w: num(x.w), r: num(x.r) }));
+    if (!ds.length) return;
+    ex.push({ f, sets: ds }); last[f] = { ts: now(), sets: ds };
+    const up = suggestion(e, last[f]); if (up) next.push({ f, w: up.w });
+    if (rx.unit !== 'reps') return;
+    ds.forEach((x) => { vol += x.w * x.r * (rx.side ? 2 : 1); });
+    const best = ds.filter((x) => x.w > 0 && x.r > 0).map((x) => ({ ...x, e: e1rm(x.w, x.r) })).sort((p, q) => q.e - p.e)[0];
+    const rec = recs[f] || state.records[f];
+    if (best && (!rec || best.e > (rec.e1rm || 0) + 0.01)) { if (rec) prs.push({ f, w: best.w, r: best.r }); recs[f] = { w: best.w, r: best.r, e1rm: best.e, ts: now() }; }
+  });
+  return { vol: Math.round(vol), prs, ex, last, recs, next };
+}
+// End: stop the time and show the review. Nothing is saved until Confirm.
 async function finishSession() {
   const s = state.session; if (!s) return;
-  const day = PROGRAM[s.day], exs = dayExs(day), { done, total } = countSets(day);
-  if (done === 0) {
+  if (countSets(PROGRAM[s.day]).done === 0) {
     if (await ask('Discard session?', 'No sets logged, so nothing will be saved.', 'Discard')) discardSession();
     return;
   }
-  const v = await choose(done < total ? 'End session now?' : 'Finish session?',
-    done < total ? `${done} of ${total} sets logged. Save keeps them in your history; Discard throws this session away.` : `All ${total} sets logged.`,
-    [{ v: '0', label: 'Cancel' }, { v: 'discard', label: 'Discard', cls: 'line' }, { v: 'save', label: 'Save', cls: 'acc' }]);
-  if (v === 'discard') {
-    if (await ask('Discard this session?', `${done} logged set${done > 1 ? 's' : ''} and ${clock(elapsed())} of work won't be saved. Weights and history stay as they were.`, 'Discard')) discardSession();
-    return;
-  }
-  if (v !== 'save') return;
-  const dur = Math.round(elapsed());
-  let vol = 0; const prs = [], detail = [];
-  exs.forEach((ex) => {
-    const f = folderOf(ex), rx = parseRx(repsOf(ex));
-    const ds = getSets(ex).filter((x) => x.done).map((x) => ({ w: num(x.w), r: num(x.r) }));
-    if (!ds.length) return;
-    detail.push({ f, sets: ds });
-    if (rx.unit === 'reps') ds.forEach((x) => { vol += x.w * x.r * (rx.side ? 2 : 1); });
-    state.lastLogged[f] = { ts: now(), sets: ds };
-    if (rx.unit !== 'reps') return;
-    const best = ds.filter((x) => x.w > 0 && x.r > 0).map((x) => ({ ...x, e: e1rm(x.w, x.r) })).sort((a, b) => b.e - a.e)[0];
-    if (best) {
-      const rec = state.records[f];
-      if (!rec || best.e > (rec.e1rm || 0) + 0.01) { if (rec) prs.push({ f, w: best.w, r: best.r }); state.records[f] = { w: best.w, r: best.r, e1rm: best.e, ts: now() }; }
-    }
-  });
-  const entry = { id: uid(), ts: s.startedAt, day: s.day, kind: 'lift', label: day.label, dur, sets: done, total, vol: Math.round(vol), prs, ex: detail };
-  state.history.unshift(entry);
+  const t = Math.round(elapsed());
+  s.fin = { dur: t, timer: t }; stopRest(); keepAwake(false); save(); syncRest(); beep(990, 0.15); buzz([20, 70, 40]);
+  openFin();
+}
+function saveSession(dur) {
+  const s = state.session, day = PROGRAM[s.day], exs = dayExs(day), { done, total } = countSets(day), t = tally(day);
+  Object.assign(state.lastLogged, t.last); Object.assign(state.records, t.recs);
+  state.history.unshift({ id: uid(), ts: s.startedAt, day: s.day, kind: 'lift', label: day.label, dur, sets: done, total, vol: t.vol, prs: t.prs, ex: t.ex, last: s.lastAt || null });
   exs.forEach((ex) => { delete state.plan[ex.id]; delete state.open[ex.id]; });
   state.session = null;
   clearToday(exs.map((ex) => ex.id)); rollDay(true);
   keepAwake(false); fx.add('bars'); save(); render(); viewIn(); window.scrollTo({ top: 0 });
-  showSummary(entry);
+  toast(`Saved · ${day.label} ${clock(dur)}`);
 }
+
+/* =====================================================================
+   REVIEW — after End, or a log entry opened from Log / Week
+   ===================================================================== */
+let fin = null, finT = null;
+function openFin(id) {
+  const s = state.session;
+  if (id) {
+    const h = state.history.find((x) => x.id === id); if (!h) return;
+    fin = { id, dur: h.dur, orig: h.dur, last: h.last || null };
+  } else fin = { id: null, dur: s.fin.dur, orig: s.fin.timer, last: s.lastAt || null };
+  clearTimeout(finT); $('#fin').classList.remove('closing'); $('#fin').classList.add('open'); document.body.style.overflow = 'hidden';
+  renderFin();
+}
+function closeFin() {
+  fin = null; const el = $('#fin'); document.body.style.overflow = '';
+  if (!el.classList.contains('open')) return;
+  el.classList.add('closing'); clearTimeout(finT); finT = setTimeout(() => { el.classList.remove('open', 'closing'); el.innerHTML = ''; }, 300);
+}
+function setFinTime(dur) { // the new time sticks straight away: on the log entry, or on the session waiting to be confirmed
+  if (fin.id) { const h = state.history.find((x) => x.id === fin.id); if (h) h.dur = dur; } else state.session.fin.dur = dur;
+  fin.dur = dur; save(); if (fin.id) render();
+}
+function renderFin() {
+  const T = state.settings.target * 60, el = $('#fin');
+  if (fin.edit) { el.innerHTML = dialHtml(); el.scrollTop = 0; drawDial(); return; }
+  const h = fin.id && state.history.find((x) => x.id === fin.id), day = h ? null : PROGRAM[state.session.day];
+  const c = h ? { done: h.sets, total: h.total } : countSets(day), t = h ? { vol: h.vol || 0, prs: h.prs || [], next: [] } : tally(day);
+  const title = h ? h.label : 'Your workout today', cls = h && h.kind === 'class';
+  const sub = h ? dateLbl(h.ts) : `${day.label}, ${c.done >= c.total ? `all ${c.total} sets done` : `${c.done} of ${c.total} sets`}`;
+  const d = fin.dur, diff = T - (d || 0), over = d && diff < 0 && !cls;
+  const fill = d ? (d >= T ? HERO_N : Math.floor((d / T) * HERO_N)) : 0;
+  const wkN = weekEntries().length + (h ? 0 : 1), goal = state.settings.goal;
+  const tile = (l, v, acc) => `<div class="tile"><div class="lb">${l}</div><div class="n ${acc ? 'acc' : ''}">${v}</div></div>`;
+  el.innerHTML = `<div class="fin-in">
+    <div class="fin-h"><div class="h1">${esc(title)}<span class="m">${esc(sub)}</span></div>${h ? '' : '<button class="tb" data-act="fin-back">Keep going</button>'}</div>
+    <div class="fin-vis">${heroSvg((k) => (k < fill ? 'f' : 'g'), 'fdots', true)}</div>
+    <div class="fin-t"><div class="lb">${!d ? 'Time' : cls ? 'Effort' : over ? 'Over target by' : 'Under target by'}<b class="${over ? 'acc' : ''}">${!d ? 'Not recorded' : cls ? (h.rpe ? `${h.rpe} of 10` : 'Not rated') : clock(Math.abs(diff))}</b></div><span class="big ${over ? 'acc' : ''}" id="fin-clk">${d ? clock(d) : '--:--'}</span></div>
+    <div>${fin.last > 60 && d - fin.last > 600 ? `<button class="fin-last" data-act="fin-last"><span>Your last set was at ${clock(fin.last)}</span><b>Use this time</b></button>` : ''}
+    ${cls ? '' : `<div class="tiles">${tile('Volume', fmtT(t.vol))}${h ? tile('Sets', c.total ? `${c.done}<small>/${c.total}</small>` : c.done || '—') : tile('This week', `${wkN}<small>/${goal}</small>`)}${tile('PRs', t.prs.length, t.prs.length)}</div>`}
+    ${t.prs.length ? `<div class="sum-list">${t.prs.map((p) => `<div><span>${esc(meta(p.f).name)}</span><span>PR ${fmtW(p.w)}kg × ${p.r}</span></div>`).join('')}</div>` : ''}
+    ${t.next.length ? `<div class="sum-list"><div><span class="lb">Next time</span><span></span></div>${t.next.map((p) => `<div><span>${esc(meta(p.f).name)}</span><span>↑ ${fmtW(p.w)}kg</span></div>`).join('')}</div>` : ''}</div>
+    ${h ? '' : '<button class="tb fin-x" data-act="fin-discard">Discard workout</button>'}
+    <div class="fin-b"><div class="fbrow"><button class="fb" data-act="fin-edit">Edit time</button>${h ? '<button class="fb cream" data-act="fin-close">Done</button>' : '<button class="fb acc" data-act="fin-ok">Confirm</button>'}</div></div>
+  </div>`;
+  el.scrollTop = 0;
+}
+
+/* the dial: 6° a minute, 60 minutes a turn, winds as many turns as needed */
+const DEG = 6;
+let dd = null, dialRaf = null, dialTick = 0;
+const dialMax = () => Math.max(300, Math.ceil((fin.orig || 0) / 60));
+const finMin = () => Math.max(1, Math.round(fin.tmp / 60));
+function dialHtml() {
+  const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return `cx="${(160 + r * Math.cos(a)).toFixed(1)}" cy="${(160 + r * Math.sin(a)).toFixed(1)}"`; };
+  const jump = fin.last ? ['Last set', fin.last] : ['Target', state.settings.target * 60];
+  return `<div class="fin-in">
+    <div class="fin-h"><div class="h1">Edit time<span class="m">${fin.orig ? `${fin.id ? 'Logged as' : 'Timer said'} ${clock(fin.orig)}` : 'No time recorded'}</span></div></div>
+    <div class="fin-vis"><div class="dial" id="dial" role="slider" tabindex="0" aria-label="Workout length in minutes" aria-valuemin="1" aria-valuemax="${dialMax()}">
+      <svg viewBox="0 0 320 320" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => `<circle class="p" ${pt((i + 1) * DEG, 150)} r="${(i + 1) % 5 ? 3.1 : 4.7}" style="--c:${spec(i / 59)}"/>`).join('')}
+        <circle class="k" cx="160" cy="160" r="131"/><g id="dial-h"><circle class="h" cx="160" cy="47" r="9"/></g></svg>
+      <div class="dial-v"><span class="lb" id="dial-h1"></span><span class="big" id="dial-n"></span><span class="lb">Minutes</span></div></div></div>
+    <div class="dial-row"><button class="rb out" data-act="fin-step" data-d="-1" aria-label="One minute less">−</button>
+      <button class="fb line" data-act="fin-jump" data-v="${jump[1]}"><span class="lb">${jump[0]}<b>${clock(jump[1])}</b></span></button>
+      <button class="rb out" data-act="fin-step" data-d="1" aria-label="One minute more">+</button></div>
+    <div class="fin-b"><div class="fbrow"><button class="fb" data-act="fin-cancel">Cancel</button><button class="fb acc" data-act="fin-set">Set time</button></div></div>
+  </div>`;
+}
+function drawDial() {
+  const m = finMin(), lap = Math.floor((m - 1) / 60), rem = m - lap * 60, el = $('#dial'); if (!el) return;
+  $('#dial-h').setAttribute('transform', `rotate(${fin.ang.toFixed(2)} 160 160)`);
+  if (fin.shown === m) return; fin.shown = m;
+  $('#dial-n').textContent = m; $('#dial-h1').textContent = m >= 60 ? `${Math.floor(m / 60)} h ${pad(m % 60)}` : '';
+  $$('circle.p', el).forEach((c, i) => c.setAttribute('class', 'p' + (i < rem ? ' f' : lap ? ' w' : '')));
+  el.setAttribute('aria-valuenow', m); el.setAttribute('aria-valuetext', `${m} minutes`);
+}
+// turn to an angle; whole minutes only, with a click for each one passed
+function turnTo(ang, quiet) {
+  fin.ang = Math.max(DEG, Math.min(dialMax() * DEG, ang));
+  const m = Math.round(fin.ang / DEG);
+  if (m !== finMin()) { fin.tmp = m * 60; const t = performance.now(); if (!quiet && t - dialTick > 35) { dialTick = t; beep(1400, 0.02, 0.03); buzz(8); } }
+  drawDial();
+}
+// glides to a time in seconds; fin.to holds where it is heading, so a quick tap on + or Set never lands halfway
+function glide(sec) {
+  cancelAnimationFrame(dialRaf); fin.to = sec; const ang = Math.max(1, Math.round(sec / 60)) * DEG; const a0 = fin.ang, t0 = performance.now(), ms = Math.min(1100, 260 + Math.abs(ang - a0) * 0.9), me = fin;
+  const step = (t) => { if (fin !== me || !fin.edit) return; const p = Math.min(1, (t - t0) / ms); turnTo(a0 + (ang - a0) * (1 - Math.pow(1 - p, 3))); if (p < 1) dialRaf = requestAnimationFrame(step); else { fin.tmp = fin.to; fin.to = null; } };
+  dialRaf = requestAnimationFrame(step);
+}
+const dialAng = (e) => { const x = e.clientX - dd.cx, y = e.clientY - dd.cy; return Math.hypot(x, y) < 24 ? null : Math.atan2(x, -y) * 180 / Math.PI; };
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('#dial'); if (!el || !fin || dd) return;
+  e.preventDefault(); cancelAnimationFrame(dialRaf); fin.to = null;
+  const r = el.getBoundingClientRect();
+  dd = { id: e.pointerId, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; dd.a = dialAng(e);
+  try { el.setPointerCapture(e.pointerId); } catch (_) {}
+});
+document.addEventListener('pointermove', (e) => {
+  if (!dd || e.pointerId !== dd.id || !fin || !fin.edit) return;
+  const a = dialAng(e); if (a == null) { dd.a = null; return; }
+  if (dd.a != null) turnTo(fin.ang + ((a - dd.a + 540) % 360) - 180);
+  dd.a = a;
+});
+function endDial(e) { if (!dd || e.pointerId !== dd.id) return; dd = null; if (fin && fin.edit) glide(fin.tmp); }
+document.addEventListener('pointerup', endDial);
+document.addEventListener('pointercancel', endDial);
 
 /* =====================================================================
    REST PANEL — slides up, bar fills left → right (rAF)
@@ -1640,7 +1781,7 @@ function tick() {
   const T = state.settings.target * 60, el = elapsed(), rem = T - el, over = rem < 0;
   const day = PROGRAM[s.day], { done, total } = countSets(day);
   const main = over ? '+' + clock(-rem) : clock(rem);
-  const clk = $('#clk'); if (clk) { if (clk.textContent !== main) clk.textContent = main; clk.classList.toggle('ot', over); }
+  const clk = $('#clk'); if (clk) { if (clk.textContent !== main) clk.textContent = main; clk.classList.toggle('ot', over); clk.classList.toggle('long', main.length > 6); }
   setText('#lcd-mode', s.pausedAt ? 'Paused' : over ? 'Overtime' : 'Remaining');
   setText('#el', clock(el));
   const pv = $('#pace');
@@ -1728,6 +1869,20 @@ const ACT = {
     save(); renderInst(); syncRest();
   },
   end() { finishSession(); },
+  'open-hist'(t) { openFin(t.dataset.id); },
+  'fin-back'() { delete state.session.fin; keepAwake(true); save(); closeFin(); tick(); },
+  'fin-close'() { closeFin(); },
+  'fin-ok'() { const d = fin.dur; closeFin(); saveSession(d); },
+  async 'fin-discard'() {
+    const n = countSets(PROGRAM[state.session.day]).done;
+    if (await ask('Discard this session?', `${n} logged set${n > 1 ? 's' : ''} and ${clock(fin.dur)} of work won't be saved. Weights and history stay as they were.`, 'Discard')) { closeFin(); discardSession(); }
+  },
+  'fin-edit'() { fin.edit = true; fin.tmp = fin.dur || state.settings.target * 60; fin.ang = finMin() * DEG; fin.shown = fin.to = null; renderFin(); },
+  'fin-step'(t) { const m = Math.round((fin.to || fin.tmp) / 60) + (+t.dataset.d); glide(Math.max(1, Math.min(dialMax(), m)) * 60); },
+  'fin-jump'(t) { glide(+t.dataset.v); },
+  'fin-last'() { setFinTime(fin.last); renderFin(); buzz([10, 60, 10]); },
+  'fin-cancel'() { fin.edit = false; renderFin(); },
+  'fin-set'() { cancelAnimationFrame(dialRaf); fin.edit = false; setFinTime(fin.to || fin.tmp); renderFin(); buzz([10, 60, 10]); },
   'rest-add'() { const r = state.session && state.session.rest; if (!r) return; r.endsAt += 15000; r.total += 15; save(); $('#rp-v').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.34,1.56,.64,1)' }); },
   'rest-skip'() { stopRest(); save(); syncRest(); },
   'ex-head'(t) {
@@ -1747,7 +1902,7 @@ const ACT = {
     const day = sessionDay(), ex = findEx(t.dataset.ex), i = +t.dataset.i, sets = getSets(ex), row = sets[i];
     if (row.done) { row.done = false; stopRest(); save(); renderProg(); renderInst(); syncRest(); return; }
     const gi = groupOf(day, ex);
-    row.done = true; row.t = now();
+    row.done = true; row.t = now(); s.lastAt = Math.round(elapsed());
     if (row.r === '' || row.r == null) row.r = parseRx(repsOf(ex)).lo;
     for (let j = i + 1; j < sets.length; j++) if (!sets[j].done && (sets[j].w === '' || sets[j].w == null)) sets[j].w = row.w;
     if (sets.every((x) => x.done)) { if (s.focus === ex.id) s.focus = null; delete state.open[ex.id]; }
@@ -1764,7 +1919,7 @@ const ACT = {
     const day = sessionDay(), ex = findEx(t.dataset.ex), sets = getSets(ex), gi = groupOf(day, ex), rx = parseRx(repsOf(ex));
     sets.forEach((x) => { if (!x.done) { x.done = true; x.t = now(); if (x.r === '' || x.r == null) x.r = rx.lo; } });
     if (s.focus === ex.id) s.focus = null;
-    delete state.open[ex.id];
+    delete state.open[ex.id]; s.lastAt = Math.round(elapsed());
     s.lastStep = { gi, round: -1 };
     beep(880, 0.06); setTimeout(() => beep(1100, 0.08), 90); buzz([14, 60, 14, 60, 30]);
     fx.add(`popx:${ex.id}`); fx.add('act');
@@ -1896,10 +2051,12 @@ document.addEventListener('focusin', (e) => { if (e.target.matches('input[data-b
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.id === 'pk-own') ACT['pick-own']();
   else if (e.key === 'Enter' && e.target.matches('input[data-bind]')) e.target.blur();
-  if (e.key === 'Escape') { closeSheet(); ACT['close-lb'](); }
+  if (e.key === 'Escape') { if ($('#scrim').classList.contains('open')) closeSheet(); else if (fin && fin.edit) ACT['fin-cancel'](); else if (fin && fin.id) closeFin(); ACT['close-lb'](); }
+  const da = e.target.id === 'dial' && { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+  if (da) { e.preventDefault(); ACT['fin-step']({ dataset: { d: da } }); }
 });
-document.addEventListener('pointerdown', () => { unlockAudio(); if (state.session && !wakeLock) keepAwake(true); }, { passive: true });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (rollDay()) render(); tick(); syncRest(); if (state.session) keepAwake(true); } });
+document.addEventListener('pointerdown', () => { unlockAudio(); if (state.session && !state.session.fin && !wakeLock) keepAwake(true); }, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (rollDay()) render(); tick(); syncRest(); if (state.session && !state.session.fin) keepAwake(true); } });
 $('#imp').addEventListener('change', (e) => {
   const file = e.target.files && e.target.files[0]; if (!file) return;
   const rd = new FileReader();
@@ -1928,14 +2085,14 @@ $('#imp').addEventListener('change', (e) => {
   const nudge = backupDue() && state.nudgedOn !== todayStr && !state.session;
   if (nudge) state.nudgedOn = todayStr;
   fx.add('bars'); save(); render(); viewIn();
-  if (state.session) keepAwake(true);
+  if (state.session && state.session.fin) openFin(); else if (state.session) keepAwake(true);
   if (nudge) setTimeout(() => toast('Time for a backup · Log → Export', 4500), 1600);
   // offline: cache the app, fonts and exercise photos on the phone
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((reg) => { if (reg.active) reg.active.postMessage('warm'); }).catch(() => {});
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController || reloaded || state.session) return; reloaded = true; location.reload(); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController || reloaded || state.session || fin) return; reloaded = true; location.reload(); });
   }
   // ask the browser not to clear saved data under storage pressure
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
